@@ -1,6 +1,28 @@
 - companyName: Wonder Round Inc.
   startDate: '2025.04.14'
   activities:
+    - id: wonder-error-report-2026
+      startDate: '2026.10.27'
+      title: 'Built an automated error classification and reporting pipeline on Sentry and Crashlytics'
+      shortTitle: 'Error report automation'
+      doneList:
+        - subject: Designed an error reporting pipeline that separates collection, classification, and root-cause estimation
+          details:
+            - problem: 'New or recurring errors were only noticed when someone opened Sentry and Crashlytics by hand every day, and the same crash often appeared as different issues in the two tools, making it hard to set priorities.'
+              solution: 'Built a pipeline that gathers new and regressed issues from both tools every weekday morning, classifies them as JS / native / third-party SDK / server / environment, and delivers them as a messenger card and a report file together with a root cause estimated by Claude Code (`claude -p`). Validated the classification rules by backfilling 282 issues from the last 90 days.'
+            - 'Split the roles so that rule-based code counts and classifies issues while the LLM only estimates causes, so a truncated query or a missing issue can never look like "no problems." A processing ledger keeps the same issue from being reported every day, and a failure alert goes out even when the run itself fails.'
+
+        - subject: Separated permissions for an AI agent that reads external input
+          details:
+            - 'Error events are external input that anyone can submit with the collection key embedded in the app, so following the principle of least privilege, the cause-estimation step that reads raw events gets no file-write, shell, or secret access and receives only input with sensitive values masked.'
+            - problem: 'An automatic fix-PR stage was designed as well, but the backfill showed only about 6 JS-fixable issues a month, while an agent that reads external input going on to edit code and push carried high risk.'
+              solution: 'Kept PR automation switched off and moved to an interactive flow where a person reads the report, picks the issues to handle with a Claude Code skill, and approves every fix.'
+
+        - subject: Moved the runner to GitHub Actions to remove the dependency on a personal machine
+          details:
+            - problem: 'The runner ran on the scheduler (`launchd`) of a personal work Mac with personal logins, so it did not run when the Mac was off and teammates could not see the reports.'
+              solution: 'Moved it to a GitHub Actions schedule in a separate repository and had Crashlytics queries authenticate through `Workload Identity Federation` with no stored keys. Kept the ledger and reports in the repository so teammates can process them with the same skill.'
+
     - id: wonder-design-system-2026
       startDate: '2026.09.20'
       title: 'Built a React Native design system and a Claude Code–based prototyping environment'
@@ -19,12 +41,17 @@
             - problem: 'On the GitHub free plan, basic safeguards such as branch protection and CODEOWNERS are unavailable for private repositories, so a worker unfamiliar with development could accidentally push to `main` or run a deploy.'
               solution: 'Used a Claude Code `hook` to check the worker role right before a command runs and block `main` pushes, PR merges, and deploy commands for anyone who is not a developer. Arranged the flow so every change goes through a PR and CI (lint / typecheck) and is applied only after developer review.'
 
-        - subject: Designed the handoff and rollout structure that carries finished screens into the real app
+        - subject: Designed the handoff structure that carries finished screens into the real app
           details:
             - 'For every finished screen draft, generated a handoff spec that AI agents in the app and API repositories can read and implement directly. Split it into app and API versions and listed what is out of scope, what was assumed, and an acceptance checklist, so the same screen can be rebuilt in another repository.'
-            - 'Moved existing app screens into the design system while keeping their current look, and bundled designer improvements separately through pinned package versions and change records (`changesets`) so problems introduced during the move never mix with intended changes. Libraries tied to native behavior — toasts, bottom sheets, and images — stay in the app while the design system provides only the visual parts, keeping changes to existing call sites to a minimum.'
             - problem: 'Webview screens opened inside the app were drawn in a different style from the app, so two designs were mixed within one app.'
               solution: 'Instead of building separate webview components, had webviews use the same design system as the app via `react-native-web`, so native and webview screens share a single design standard.'
+
+        - subject: Applied the design system across the company RN app
+          details:
+            - "Replaced the app's shared parts — bottom tabs, headers, cards, chips, dialogs, and sheet headers — with design system components, and moved hard-coded color, corner-rounding, and shadow values and single-color PNG icons to design tokens and the icon component, removing a separate icon library dependency."
+            - "Where app-specific behavior was attached, adapter components wrap the design system so existing call sites stay unchanged, and images keep their cache by plugging `FastImage` into the design system's injection point. Libraries tied to native behavior, such as toasts and bottom sheets, stay in the app to keep the scope of changes small."
+            - 'Pinned the package version and upgraded only through an update script, and arranged the flow so differences found in the app, such as press or overlap issues, are fixed in the design system repository and received as a new version instead of being worked around in the app. Bundled designer improvements separately in change records (`changesets`) so problems introduced during the move never mix with intended changes.'
 
     - id: wonder-agent-harness-2026
       startDate: '2026.05.01'
@@ -53,7 +80,7 @@
       doneList:
         - subject: 'Built the operating framework for the OTA (over-the-air code delivery) infrastructure `hot-updater`'
           details:
-            - 'To resolve the structure where urgent bug fixes and QA changes were delayed by the store review cycle, I newly introduced an OTA pipeline with `hot-updater` that delivers JS bundles over the air without review. Designed and built the whole flow — bundle store integration, per-environment management for iOS / Android and `dev` / `beta` / `pro`, and the deploy/rollback operations flow.'
+            - 'To resolve the structure where urgent bug fixes and QA changes were delayed by the store review cycle, I newly introduced an OTA pipeline with `hot-updater` that delivers JS bundles over the air without review. Designed and built the whole flow — bundle store integration, per-environment management for iOS / Android and `dev` / `beta` / `pro`, and the deploy/rollback operations flow. Later introduced bundle signing with per-environment key pairs and injected the public key into the native app at build time, so the app rejects unsigned bundles even if the bundle store is exposed. Kept a separate unsigned deploy path for older native builds without the public key, so existing users kept receiving updates through the transition.'
             - problem: 'Initially all environments shared channels and settings, so a higher-environment bundle could overwrite a lower-environment native build, or a missed settings swap before deploy left the bundle and native mismatched. Wrong key settings repeatedly crashed social login.'
               solution: 'Separated deploy destinations by an `appVersion` + channel (`dev` / `beta` / `production`) combination, and automated injecting channel/environment settings at build time. Made the `set-<env>` → deploy → restore `dev` procedure a shared rule so bundles always reach only the intended environment, preventing environments from mixing.'
             - problem: 'In certain situations the app fell into a force-update (`force update`) infinite loop, making normal entry itself impossible — a critical failure.'
