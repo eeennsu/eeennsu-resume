@@ -29,6 +29,7 @@ const ActivityCard: FC<Props> = ({
   startDate,
   endDate,
   title,
+  summary,
   doneList,
   index,
   locale,
@@ -51,13 +52,18 @@ const ActivityCard: FC<Props> = ({
             </p>
           )}
           <div className='flex items-baseline gap-4'>
-            <span className='shrink-0 text-base font-semibold tracking-[0.08em] text-blue-600 tabular-nums md:text-xl dark:text-blue-400'>
+            <span className='w-6 shrink-0 text-base font-semibold tracking-[0.08em] text-blue-600 tabular-nums md:w-7 md:text-xl dark:text-blue-400'>
               {String(index + 1).padStart(2, '0')}
             </span>
-            <span className='text-foreground text-lg leading-snug font-semibold text-balance break-keep md:text-xl'>
+            <span className='text-foreground text-body-m leading-snug font-semibold text-balance break-keep md:text-xl'>
               {title}
             </span>
           </div>
+          {summary && (
+            <div className='text-body-s md:text-body-m text-muted-foreground [&_strong]:text-foreground pl-10 break-keep md:pl-11 [&_strong]:font-semibold [&_strong]:tabular-nums'>
+              <Markdown>{summary}</Markdown>
+            </div>
+          )}
         </div>
       </AccordionTrigger>
 
@@ -132,9 +138,9 @@ const ProblemSolution: FC<ProblemSolutionProps> = ({
   problemLabel,
   solutionLabel,
 }) => (
-  <div className='border-border rounded-lg border bg-gray-50 px-4 py-3.5 md:px-5 md:py-4 dark:bg-gray-900/60'>
+  <div className='bg-muted/40 rounded-lg px-4 py-3.5 md:px-5 md:py-4'>
     <div className='flex flex-col gap-1.5 md:flex-row md:gap-5'>
-      <span className='tracking-eyebrow shrink-0 text-[10.5px] font-semibold text-rose-500 uppercase md:mt-[5px] md:w-[68px] dark:text-rose-400'>
+      <span className='text-body-s shrink-0 font-semibold text-rose-600 md:mt-[3px] md:w-16 dark:text-rose-400'>
         {problemLabel}
       </span>
       <div className='text-body-m flex-1 leading-[1.75] text-gray-700 dark:text-gray-300'>
@@ -143,7 +149,7 @@ const ProblemSolution: FC<ProblemSolutionProps> = ({
     </div>
     <div className='my-3 h-px bg-gray-200/70 md:my-3.5 dark:bg-gray-700/60' />
     <div className='flex flex-col gap-1.5 md:flex-row md:gap-5'>
-      <span className='tracking-eyebrow shrink-0 text-[10.5px] font-semibold text-blue-500 uppercase md:mt-[5px] md:w-[68px] dark:text-blue-400'>
+      <span className='text-body-s shrink-0 font-semibold text-blue-700 md:mt-[3px] md:w-16 dark:text-blue-400'>
         {solutionLabel}
       </span>
       <div className='text-body-m flex-1 leading-[1.75] text-gray-700 dark:text-gray-300'>

@@ -45,7 +45,7 @@ const ExperienceWidget: FC<Props> = ({ locale }) => {
             <ExperienceHead experience={experience} locale={locale} />
             <Accordion
               type='multiple'
-              defaultValue={['activity-0']}
+              defaultValue={['activity-0', 'activity-1']}
               className='flex flex-col gap-3 md:gap-4'
             >
               {experience.activities.map((activity, j) => {
@@ -57,6 +57,7 @@ const ExperienceWidget: FC<Props> = ({ locale }) => {
                     startDate={activity.startDate}
                     endDate={activity.endDate}
                     title={activity.title}
+                    summary={activity.summary}
                     doneList={activity.doneList}
                     index={j}
                     locale={locale}

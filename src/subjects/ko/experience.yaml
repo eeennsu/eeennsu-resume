@@ -4,6 +4,7 @@
     - id: wonder-error-report-2026
       startDate: '2026.10.27'
       title: 'Sentry · Crashlytics 기반 앱 에러 자동 분류 및 리포트 파이프라인 구축'
+      summary: '신규 · 회귀 에러를 매일 자동 분류 · 원인 추정, 90일치 이슈 **282건** 백필로 분류 규칙 검증'
       shortTitle: '에러 리포트 자동화'
       doneList:
         - subject: 수집 · 분류 · 원인 추정을 나눈 에러 리포트 파이프라인 설계
@@ -20,7 +21,8 @@
 
     - id: wonder-design-system-2026
       startDate: '2026.09.20'
-      title: 'React Native 디자인 시스템 및 클로드 코드(Claude Code) 기반 프로토타이핑 환경 구축'
+      title: "React\u00A0Native 디자인 시스템 및 클로드 코드(Claude\u00A0Code) 기반 프로토타이핑 환경 구축"
+      summary: '작업 건당 소요 기간 평균 **4~6주 → 1~2주**'
       shortTitle: '디자인 시스템 구축'
       doneList:
         - subject: 디자인 값 · 컴포넌트를 한 곳에서 관리하는 디자인 시스템 설계
@@ -45,7 +47,8 @@
 
     - id: wonder-agent-harness-2026
       startDate: '2026.05.01'
-      title: '클로드 코드(Claude Code) 기반 AI 에이전트 개발 하네스 설계'
+      title: "클로드 코드(Claude\u00A0Code) 기반 AI 에이전트 개발 하네스 설계"
+      summary: '작업당 자동 적재 컨텍스트 **91.9KB → 7.6KB**(−92%), 첫 호출 **38,752 → 18,700토큰**'
       shortTitle: 'Claude Code 하네스 설계'
       doneList:
         - subject: 규칙 문서 경량화와 A/B 실험 기반 하네스 재설계
@@ -71,7 +74,8 @@
 
     - id: wonder-rn-app-2026
       startDate: '2026.02.04'
-      title: '직무 전환 - React Native (CLI) 기반 자사 모바일 애플리케이션 개발 및 유지보수'
+      title: "직무 전환 - React\u00A0Native\u00A0(CLI) 기반 자사 모바일 애플리케이션 개발 및 유지보수"
+      summary: '무거운 화면의 체감 진입 지연 **700~800ms → 200~300ms**, OTA 배포 · 롤백 운영 체계 구축'
       shortTitle: '자사 RN 앱 개발/유지보수'
       doneList:
         - subject: 'OTA(무선 코드 배포) 인프라 `hot-updater` 운영 체계 구축'
@@ -108,6 +112,7 @@
       startDate: '2025.07.03'
       endDate: '2025.10.16'
       title: 자사 여행 콘텐츠 예약 및 결제 플랫폼의 관리자 페이지 개발
+      summary: '**5개 언어** 상품 · 패키지 폼과 임시저장, 번역 리소스 지연 로딩'
       shortTitle: 여행 플랫폼 관리자 페이지
       doneList:
         - subject: '상품 / 패키지의 생성 및 수정 폼 페이지 개발'
@@ -132,6 +137,7 @@
       startDate: '2025.04.14'
       endDate: '2025.07.02'
       title: 자사 애플리케이션 관리자 페이지 시스템 고도화 및 유지보수
+      summary: '대시보드 기획 · 구현, 에디터 교체, `vitest` 테스트 도입'
       shortTitle: 관리자 시스템 고도화
       doneList:
         - subject: 기존 관리자 페이지 기능 리뉴얼
@@ -163,6 +169,7 @@
       startDate: '2025.01.16'
       endDate: '2025.03.21'
       title: 기존 자사 플랫폼의 전용 관리자 사이트 개발
+      summary: '문제 은행과 강의 구성 단위(챕터 / 섹션 / VOD / 퀴즈 / 실습) 관리 기능'
       doneList:
         - subject: 퀴즈에 필요한 문제 은행 관리 기능 개발
           details:
@@ -175,6 +182,7 @@
       startDate: '2024.11.18'
       endDate: '2025.01.15'
       title: 외부 기업 전용 강의 수강 사이트 / 관리자 & 운영자 사이트 개발
+      summary: '실시간 차트 갱신 초당 **약 1500회 → 20회**, 동시 재연결 요청 **약 1/10**'
       shortTitle: B2B 강의 수강 사이트
       doneList:
         - subject: WebSocket을 활용하여 실시간 강의 중 강사와 수강생들의 즉각적인 상호작용이 가능한 돌발 퀴즈 기능 개발
@@ -193,6 +201,7 @@
       startDate: '2024.10.01'
       endDate: '2024.11.15'
       title: 기존 플랫폼의 고도화 및 유지보수
+      summary: '무한 스크롤 · Drag & Drop 가상화 테이블 컴포넌트'
       doneList:
         - subject: 무한 스크롤 / Drag & Drop이 가능한 테이블 컴포넌트 개발
           details:
@@ -202,6 +211,7 @@
       startDate: '2024.08.02'
       endDate: '2024.10.01'
       title: 코딩테스트 전용 플랫폼 개발
+      summary: '`CodeMirror` 기반 코딩 에디터와 문제 풀이 · 채점 UI'
       doneList:
         - subject: '`CodeMirror`를 커스터마이징하여 문제풀이가 가능한 코딩 에디터 개발'
           details:
@@ -222,6 +232,7 @@
       startDate: '2024.05.27'
       endDate: '2024.06.28'
       title: LMS 개발
+      summary: '시험 중 데이터 유실 **약 50건 중 10건 → 0건**'
       doneList:
         - subject: 프로젝트 설계, 공통 레이아웃과 컴포넌트 구조화, 기능 모듈화
           details:
@@ -235,6 +246,7 @@
       startDate: '2024.03.11'
       endDate: '2024.05.24'
       title: 온라인 IT 교육 사이트 자사 플랫폼 개발
+      summary: '`Tiptap` 텍스트 에디터 커스터마이징'
       shortTitle: IT 교육 자사 플랫폼
       doneList:
         - subject: Tiptap 라이브러리를 활용하여 텍스트 에디터 커스터마이징

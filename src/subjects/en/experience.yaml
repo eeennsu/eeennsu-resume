@@ -4,6 +4,7 @@
     - id: wonder-error-report-2026
       startDate: '2026.10.27'
       title: 'Built an automated error classification and reporting pipeline on Sentry and Crashlytics'
+      summary: 'Daily automatic classification and root-cause estimation of new and regressed errors, classification rules validated by backfilling **282 issues** from the last 90 days'
       shortTitle: 'Error report automation'
       doneList:
         - subject: Designed an error reporting pipeline that separates collection, classification, and root-cause estimation
@@ -20,7 +21,8 @@
 
     - id: wonder-design-system-2026
       startDate: '2026.09.20'
-      title: 'Built a React Native design system and a Claude Code–based prototyping environment'
+      title: "Built a React\u00A0Native design system and a Claude\u00A0Code–based prototyping environment"
+      summary: 'Average time per task **4–6 weeks → 1–2 weeks**'
       shortTitle: 'Design system'
       doneList:
         - subject: Designed a design system that manages design values and components in one place
@@ -45,7 +47,8 @@
 
     - id: wonder-agent-harness-2026
       startDate: '2026.05.01'
-      title: 'Designed a Claude Code–based AI agent development harness'
+      title: "Designed a Claude\u00A0Code–based AI agent development harness"
+      summary: 'Context auto-loaded per task **91.9KB → 7.6KB** (−92%), first call **38,752 → 18,700 tokens**'
       shortTitle: 'Claude Code harness'
       doneList:
         - subject: Slimmed down the rule documents and redesigned the harness based on an A/B experiment
@@ -71,7 +74,8 @@
 
     - id: wonder-rn-app-2026
       startDate: '2026.02.04'
-      title: 'Role transition — Development and maintenance of an in-house React Native (CLI) mobile application'
+      title: "Role transition — Development and maintenance of an in-house React\u00A0Native\u00A0(CLI) mobile application"
+      summary: 'Perceived entry delay on heavy screens **700–800ms → 200–300ms**, OTA deployment and rollback process in place'
       shortTitle: 'In-house RN app'
       doneList:
         - subject: 'Built the operating framework for the OTA (over-the-air code delivery) infrastructure `hot-updater`'
@@ -108,6 +112,7 @@
       startDate: '2025.07.03'
       endDate: '2025.10.16'
       title: Built the admin page for an in-house travel content reservation and payment platform
+      summary: 'Product and package forms in **5 languages** with draft saving, lazy loading of translation resources'
       shortTitle: Travel platform admin
       doneList:
         - subject: 'Built the create / edit form pages for products and packages'
@@ -132,6 +137,7 @@
       startDate: '2025.04.14'
       endDate: '2025.07.02'
       title: Enhanced and maintained the in-house application admin page system
+      summary: 'Dashboard planning and build, editor replacement, `vitest` testing introduced'
       shortTitle: Admin system upgrade
       doneList:
         - subject: Renewed existing admin page features
@@ -163,6 +169,7 @@
       startDate: '2025.01.16'
       endDate: '2025.03.21'
       title: Built the dedicated admin site for an existing in-house platform
+      summary: 'Management of the question bank and course units (chapter / section / VOD / quiz / lab)'
       doneList:
         - subject: Built question bank management features needed for quizzes
           details:
@@ -175,6 +182,7 @@
       startDate: '2024.11.18'
       endDate: '2025.01.15'
       title: Built a course-taking site / admin & operator site for external companies
+      summary: 'Live chart updates **~1500 → 20 per second**, simultaneous reconnection requests **down to ~1/10**'
       shortTitle: B2B course-taking site
       doneList:
         - subject: Built a real-time pop-quiz feature using WebSocket, enabling instant interaction between instructor and learners during live lectures
@@ -193,6 +201,7 @@
       startDate: '2024.10.01'
       endDate: '2024.11.15'
       title: Enhanced and maintained the existing platform
+      summary: 'Infinite scroll and a Drag & Drop virtualized table component'
       doneList:
         - subject: Built a table component supporting infinite scroll / Drag & Drop
           details:
@@ -202,6 +211,7 @@
       startDate: '2024.08.02'
       endDate: '2024.10.01'
       title: Built a dedicated coding test platform
+      summary: '`CodeMirror`-based coding editor and problem-solving / grading UI'
       doneList:
         - subject: 'Built a coding editor for solving problems by customizing `CodeMirror`'
           details:
@@ -222,6 +232,7 @@
       startDate: '2024.05.27'
       endDate: '2024.06.28'
       title: LMS development
+      summary: 'Data loss during exams **~10/50 → 0/50**'
       doneList:
         - subject: Project design, common layout/component structuring, feature modularization
           details:
@@ -235,6 +246,7 @@
       startDate: '2024.03.11'
       endDate: '2024.05.24'
       title: Built the in-house platform for an online IT education site
+      summary: '`Tiptap` text editor customization'
       shortTitle: IT education platform
       doneList:
         - subject: Customized a text editor using the Tiptap library

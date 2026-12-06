@@ -11,6 +11,7 @@ export interface IActivity {
   endDate?: string;
   title: string;
   shortTitle?: string;
+  summary?: string;
   doneList: IActivityDone[];
 }
 

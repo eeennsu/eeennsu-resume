@@ -64,8 +64,8 @@ export const ko = {
     totalDuration: '총 {{duration}} 근무',
     daysWorking: '{{days}}일째 근무 중',
     activityInProgress: '진행 중',
-    problemLabel: 'Problem',
-    solutionLabel: 'Solution',
+    problemLabel: '문제',
+    solutionLabel: '해결',
   },
   lastUpdate: {
     label: '마지막 업데이트',
