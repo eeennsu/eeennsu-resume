@@ -255,6 +255,7 @@ const JdMatch: FC<Props> = ({ locale, labels }) => {
                 </div>
               }
               asChild
+              openOnClick
             >
               <button
                 type='button'

@@ -57,7 +57,7 @@ const Header: FC<Props> = ({ isHeaderVisible, isNewVelogPost }) => {
         <div
           className={cn(
             'pointer-events-auto flex items-center gap-1 p-1',
-            !isHeaderVisible && 'rounded-lg bg-white/70 backdrop-blur-md dark:bg-gray-950/60',
+            !isHeaderVisible && 'rounded-md bg-white/70 backdrop-blur-md dark:bg-gray-950/60',
           )}
         >
           <Link href={`/${locale}/writings`} className={navLinkClass}>
