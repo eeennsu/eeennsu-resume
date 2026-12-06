@@ -28,7 +28,7 @@ const TagCloudFilter: FC<Props> = ({ tagStats, activeTag, allLabel }) => {
   };
 
   return (
-    <ul className='flex flex-wrap gap-2 max-md:flex-nowrap max-md:overflow-x-auto max-md:px-1 max-md:py-1'>
+    <ul className='flex flex-wrap gap-2 max-md:w-0 max-md:min-w-full max-md:flex-nowrap max-md:overflow-x-auto max-md:px-1 max-md:py-1'>
       <li className='shrink-0'>
         <Link
           href={buildHref(null)}

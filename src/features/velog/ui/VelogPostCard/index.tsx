@@ -38,7 +38,7 @@ const VelogPostCard: FC<Props> = ({ post, isRecent, recentLabel, children }) => 
       </div>
       {post.description && (
         <p className='text-muted-foreground line-clamp-1 text-[13.5px] leading-relaxed text-pretty break-keep'>
-          {post.description.replace(/^s*개요s*(?:[-–—:]s*)?/, '')}
+          {post.description.replace(/^\s*개요\s*(?:[-–—:]\s*)?/, '')}
         </p>
       )}
     </Link>
