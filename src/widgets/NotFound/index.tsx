@@ -16,11 +16,13 @@ const NotFoundView: FC = () => {
 
   return (
     <div className='flex flex-col items-center gap-3 py-24 text-center'>
-      <h1 className='text-foreground text-3xl font-semibold'>{dict.notFound.heading}</h1>
-      <p className='text-muted-foreground'>{dict.notFound.description}</p>
+      <h1 className='text-foreground text-3xl font-semibold tracking-tight'>
+        {dict.notFound.heading}
+      </h1>
+      <p className='text-muted-foreground break-keep'>{dict.notFound.description}</p>
       <Link
         href={`/${locale}`}
-        className='bg-foreground text-background mt-3 rounded-full px-5 py-2 text-sm font-medium transition-colors hover:opacity-90'
+        className='bg-foreground text-background mt-3 rounded-full px-5 py-2 text-sm font-medium transition-opacity hover:opacity-90'
       >
         {dict.notFound.home}
       </Link>

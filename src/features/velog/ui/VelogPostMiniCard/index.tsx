@@ -35,7 +35,7 @@ const VelogPostMiniCard: FC<Props> = ({ post, isRecent, recentLabel }) => (
         </span>
       )}
     </div>
-    <h3 className='text-foreground line-clamp-2 text-[14.5px] leading-snug font-semibold text-pretty break-keep'>
+    <h3 className='text-foreground line-clamp-2 text-[14.5px] leading-snug font-semibold text-balance break-keep'>
       {post.title}
     </h3>
     {post.tags.length > 0 && (

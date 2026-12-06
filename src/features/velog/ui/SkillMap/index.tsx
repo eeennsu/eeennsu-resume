@@ -97,7 +97,7 @@ const SkillMap: FC<Props> = ({ archive, emptyLabel, countLabel, title }) => {
                 >
                   <span className='flex items-baseline gap-2 text-[14px] font-semibold tracking-tight'>
                     {SKILL_LABELS[skillId]}
-                    <span className='text-caption tabular-nums opacity-70'>
+                    <span className='text-caption tabular-nums opacity-80'>
                       {countLabel.replace('{{count}}', String(posts.length))}
                     </span>
                   </span>

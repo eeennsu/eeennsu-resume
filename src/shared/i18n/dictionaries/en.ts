@@ -66,6 +66,7 @@ export const en: Dictionary = {
     activityInProgress: 'In progress',
     problemLabel: 'Problem',
     solutionLabel: 'Solution',
+    noteAriaLabel: 'Company note',
   },
   lastUpdate: {
     label: 'Last update',

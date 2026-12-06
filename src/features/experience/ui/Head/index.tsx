@@ -41,10 +41,14 @@ const ExperienceHead: FC<Props> = ({ experience, locale }) => {
           {experience.companyName}
         </h3>
         {showNote && (
-          <SharedTooltip content={experience.note!.description}>
-            <span className='-m-2 inline-flex cursor-help items-center justify-center p-2 text-gray-500 transition-colors hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300'>
+          <SharedTooltip content={experience.note!.description} asChild>
+            <button
+              type='button'
+              aria-label={dict.experience.noteAriaLabel}
+              className='-m-2 inline-flex cursor-help items-center justify-center p-2 text-gray-500 transition-colors hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300'
+            >
               <CircleHelp className='size-4' aria-hidden />
-            </span>
+            </button>
           </SharedTooltip>
         )}
       </div>

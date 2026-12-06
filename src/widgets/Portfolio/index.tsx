@@ -47,7 +47,7 @@ const PortfolioWidget: FC<Props> = ({ locale }) => {
             />
           ))}
           {portfolios.length % 2 === 1 && (
-            <div className='bg-muted/30 hidden items-center justify-center p-7 md:flex md:p-9'>
+            <div className='bg-muted/30 dark:bg-muted/50 hidden items-center justify-center p-7 md:flex md:p-9'>
               <Link
                 href={MY_PROFILE.GITHUB_URL}
                 target='_blank'

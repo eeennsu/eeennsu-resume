@@ -180,9 +180,9 @@ body        → font-pretendard  (한글 본문 전체)
 권장안:
 
 - 섹션 제목 `text-2xl`, 활동 제목 `text-body-m`.
-- 문제·해결 라벨은 `font-semibold`에 대문자·`tracking-eyebrow` 없이 쓴다. 문제 `text-rose-600 dark:text-rose-400`, 해결 `text-blue-700 dark:text-blue-400` ([ActivityCard](../src/features/experience/ui/ActivityCard/index.tsx)).
+- 문제·해결 라벨은 `font-semibold`에 대문자·`tracking-eyebrow` 없이 쓴다. 문제 `text-rose-700 dark:text-rose-400`, 해결 `text-blue-700 dark:text-blue-400` ([ActivityCard](../src/features/experience/ui/ActivityCard/index.tsx)). 문제 라벨은 `bg-muted/40` 위에서 rose-600이 4.3:1로 AA에 못 미쳐 rose-700으로 올렸다.
 - 경력 성과 줄의 굵은 수치는 줄 안에서 끊기지 않는다 (`[&_strong]:whitespace-nowrap`).
-- 모바일 헤더 이름 `text-sm`(`sm:text-2xl`), 모바일 nav 링크 `max-sm:px-2` ([Header](../src/widgets/Header/index.tsx)). 임시값이다: 모바일 위계가 약하다는 평가가 남아 있어 다시 볼 것.
+- 모바일 헤더 이름 `text-sm font-bold text-gray-900`(`sm:text-2xl sm:font-semibold`), 모바일 nav 링크 `max-sm:px-2` ([Header](../src/widgets/Header/index.tsx)). nav 링크(`font-medium text-gray-700`)와는 굵기·색으로 가른다. 크기는 올리지 않는다: 스크롤바가 있는 375px 폭에서 영문 이름 옆 여유가 0px이다.
 
 ### 자간 / 행간 / 한글 처리
 
@@ -294,10 +294,10 @@ py-7 md:py-9      // 큰 행
 ### Primary CTA (pill)
 
 ```tsx
-<button className='bg-foreground text-background flex shrink-0 items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-colors hover:opacity-90 disabled:opacity-50'>
+<button className='bg-foreground text-background flex shrink-0 items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-opacity hover:opacity-90 disabled:opacity-50'>
 ```
 
-hover는 색 교체가 아니라 `opacity-90`. 다크모드 대응이 자동으로 된다.
+hover는 색 교체가 아니라 `opacity-90`. 다크모드 대응이 자동으로 된다. 바뀌는 것이 불투명도라 전환도 `transition-opacity`다(권장안. `transition-colors`는 opacity를 건너뛰어 hover가 끊겨 보인다).
 
 ### 인터랙티브 카드 (클릭 가능)
 
@@ -323,15 +323,19 @@ hover는 색 교체가 아니라 `opacity-90`. 다크모드 대응이 자동으�
 
 ### 404 화면 (권장안)
 
-[NotFound](../src/widgets/NotFound/index.tsx). `flex-col items-center gap-3 py-24 text-center` 안에 제목(`text-foreground text-3xl font-semibold`), 안내(`text-muted-foreground`), Primary CTA(위 pill 레시피에 `mt-3`)를 쌓는다.
+[NotFound](../src/widgets/NotFound/index.tsx). `flex-col items-center gap-3 py-24 text-center` 안에 제목(`text-foreground text-3xl font-semibold tracking-tight`), 안내(`text-muted-foreground break-keep`), Primary CTA(위 pill 레시피에 `mt-3`)를 쌓는다. 헤더·푸터가 없는 [global-not-found](../src/app/global-not-found.tsx)에서는 `body`를 `flex min-h-dvh flex-col justify-center`로 두어 화면 가운데에 놓는다(권장안).
 
 ### 입력 필드 (권장안)
 
 ```tsx
-<textarea className='border-border bg-background w-full resize-none rounded-xl border px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:opacity-60 dark:focus-visible:outline-blue-400' />
+<textarea className='border-border bg-background w-full resize-none rounded-xl border px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:opacity-60 max-md:text-base dark:focus-visible:outline-blue-400' />
 ```
 
 `focus:ring-1`은 1px이라 WCAG 2.2 SC 2.4.13(2px·3:1)에 못 미친다. 입력 필드에 쓰지 않는다.
+
+모바일(`max-md`)에서는 `text-base`(16px)로 올린다. iOS Safari는 16px보다 작은 입력 칸에 초점이 가면 화면을 확대한다(권장안).
+
+스크롤되는 오버레이 본문(채팅 패널, JD 모달)에는 `overscroll-contain`을 붙여 끝에서 뒤 페이지가 따라 스크롤되지 않게 한다(권장안).
 
 ### Turnstile 래퍼 (권장안)
 
@@ -491,7 +495,6 @@ transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
 
 ### 11-10. 접근성 미해결
 
-- [ExperienceHead](../src/features/experience/ui/Head/index.tsx) note 툴팁: `TooltipTrigger`가 렌더하는 `<button>` 안에 `aria-hidden` 아이콘뿐이라 스크린리더가 "버튼"으로만 읽는다. 다른 아이콘 버튼처럼 `aria-label`을 단다
 - [JdMatch](../src/widgets/JdMatch/index.tsx) 섹션에 heading이 없어 페이지 아웃라인에서 빠진다. `sr-only` h2 하나면 시각 레이아웃은 그대로 둔 채 해결된다
 - [Certification](../src/widgets/Certification/index.tsx) 항목만 `span`이다(다른 섹션 항목은 `h3`). 단순 나열이라 그대로 둘지는 판단이 필요하다
 

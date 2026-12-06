@@ -33,11 +33,13 @@ interface Props {
   onToken: (token: string | null) => void;
   // 값이 바뀔 때마다 위젯을 reset 해 새 토큰을 발급받는다(토큰은 단발성).
   resetSignal: number;
-  // 위젯이 방문자 조작을 요구하는 동안 true. 부모가 '확인 중' 표시를 숨기는 데 쓴다.
-  onInteractiveChange?: (interactive: boolean) => void;
+  // 위젯이 직접 무언가를 보여 주는 동안(조작 요구, 실패) 'idle'이 아니다. 부모는 'idle'일 때만 '확인 중'을 띄운다.
+  onStatusChange?: (status: TurnstileStatus) => void;
 }
 
-const Turnstile: FC<Props> = ({ siteKey, onToken, resetSignal, onInteractiveChange }) => {
+export type TurnstileStatus = 'idle' | 'interactive' | 'error';
+
+const Turnstile: FC<Props> = ({ siteKey, onToken, resetSignal, onStatusChange }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
 
@@ -47,11 +49,17 @@ const Turnstile: FC<Props> = ({ siteKey, onToken, resetSignal, onInteractiveChan
       'sitekey': siteKey,
       'size': 'flexible',
       'appearance': 'interaction-only',
-      'callback': onToken,
-      'error-callback': () => onToken(null),
+      'callback': token => {
+        onToken(token);
+        onStatusChange?.('idle');
+      },
+      'error-callback': () => {
+        onToken(null);
+        onStatusChange?.('error');
+      },
       'expired-callback': () => onToken(null),
-      'before-interactive-callback': () => onInteractiveChange?.(true),
-      'after-interactive-callback': () => onInteractiveChange?.(false),
+      'before-interactive-callback': () => onStatusChange?.('interactive'),
+      'after-interactive-callback': () => onStatusChange?.('idle'),
     });
   };
 
@@ -62,6 +70,7 @@ const Turnstile: FC<Props> = ({ siteKey, onToken, resetSignal, onInteractiveChan
         window.turnstile.remove(widgetIdRef.current);
         widgetIdRef.current = null;
       }
+      onStatusChange?.('idle');
     };
   }, []);
 

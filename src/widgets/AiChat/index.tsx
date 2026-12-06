@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { FC, FormEvent, useRef, useState } from 'react';
 import type { Components } from 'react-markdown';
 
-import Turnstile from '@features/ai-chat/ui/Turnstile';
+import Turnstile, { type TurnstileStatus } from '@features/ai-chat/ui/Turnstile';
 
 import ErrorBoundary from '@shared/components/ErrorBoundary';
 import Markdown from '@shared/components/Markdown';
@@ -58,7 +58,7 @@ const AiChat: FC<Props> = ({ locale, labels }) => {
   const [resetSignal, setResetSignal] = useState(0);
 
   const [token, setToken] = useState<string | null>(null);
-  const [interactive, setInteractive] = useState(false);
+  const [turnstileStatus, setTurnstileStatus] = useState<TurnstileStatus>('idle');
   const scrollRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
 
@@ -151,7 +151,7 @@ const AiChat: FC<Props> = ({ locale, labels }) => {
         type='button'
         onClick={() => setOpen(prev => !prev)}
         className={cn(
-          'fixed right-3 bottom-3 z-50 flex size-12 items-center justify-center rounded-full shadow-lg transition-colors',
+          'fixed right-3 bottom-3 z-50 flex size-12 items-center justify-center rounded-full shadow-lg transition-opacity',
           'md:right-4 md:bottom-4 md:h-12 md:w-auto md:gap-2 md:px-5 md:text-sm md:font-medium',
           'bg-foreground text-background hover:opacity-90',
         )}
@@ -173,7 +173,7 @@ const AiChat: FC<Props> = ({ locale, labels }) => {
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: reduceMotion ? 0 : 0.18, ease: 'easeOut' }}
             className={cn(
-              'fixed right-4 bottom-24 z-50 flex max-h-[70vh] w-[min(92vw,380px)] flex-col overflow-hidden rounded-2xl border shadow-2xl max-md:right-3 max-md:bottom-18',
+              'fixed right-4 bottom-24 z-50 flex max-h-[70vh] w-[min(92vw,380px)] origin-bottom-right flex-col overflow-hidden rounded-2xl border shadow-2xl max-md:right-3 max-md:bottom-18',
               'bg-background text-foreground border-border',
             )}
           >
@@ -194,13 +194,15 @@ const AiChat: FC<Props> = ({ locale, labels }) => {
                       </ol>
                     </div>
                   }
+                  asChild
                 >
-                  <span
+                  <button
+                    type='button'
                     aria-label={labels.flow.ariaLabel}
                     className='text-muted-foreground hover:text-foreground -m-1 inline-flex cursor-help items-center justify-center p-1 transition-colors'
                   >
                     <Info className='size-3.5' aria-hidden />
-                  </span>
+                  </button>
                 </SharedTooltip>
               </div>
               <button
@@ -221,7 +223,10 @@ const AiChat: FC<Props> = ({ locale, labels }) => {
                 </div>
               }
             >
-              <div ref={scrollRef} className='flex-1 space-y-3 overflow-y-auto px-4 py-4'>
+              <div
+                ref={scrollRef}
+                className='flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4'
+              >
                 <p className='text-muted-foreground text-sm'>{labels.greeting}</p>
 
                 {messages.length === 0 && (
@@ -305,13 +310,13 @@ const AiChat: FC<Props> = ({ locale, labels }) => {
                   onChange={event => setInput(event.target.value)}
                   placeholder={labels.placeholder}
                   disabled={streaming || turnstileBlocked}
-                  className='border-border bg-background flex-1 rounded-full border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:cursor-not-allowed disabled:opacity-60 dark:focus-visible:outline-blue-400'
+                  className='border-border bg-background flex-1 rounded-full border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:cursor-not-allowed disabled:opacity-60 max-md:text-base dark:focus-visible:outline-blue-400'
                 />
                 <button
                   type='submit'
                   aria-label={labels.send}
                   disabled={streaming || !input.trim() || turnstileBlocked}
-                  className='bg-foreground text-background flex size-9 shrink-0 items-center justify-center rounded-full transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50'
+                  className='bg-foreground text-background flex size-9 shrink-0 items-center justify-center rounded-full transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50'
                 >
                   <Send className='size-4 translate-y-px' />
                 </button>
@@ -319,7 +324,7 @@ const AiChat: FC<Props> = ({ locale, labels }) => {
 
               {SITE_KEY && (
                 <div className='mt-2'>
-                  {turnstileBlocked && !interactive && (
+                  {turnstileBlocked && turnstileStatus === 'idle' && (
                     <p role='status' className='text-caption text-muted-foreground'>
                       {labels.verifying}
                     </p>
@@ -328,7 +333,7 @@ const AiChat: FC<Props> = ({ locale, labels }) => {
                     siteKey={SITE_KEY}
                     onToken={setToken}
                     resetSignal={resetSignal}
-                    onInteractiveChange={setInteractive}
+                    onStatusChange={setTurnstileStatus}
                   />
                 </div>
               )}

@@ -39,14 +39,12 @@ const Footer: FC = () => {
         <p className='text-body-s text-muted-foreground tracking-tight md:text-sm'>
           {dict.footer.thanks}
         </p>
-        <p className='font-pretendard text-caption tracking-[0.02em] text-gray-400 md:text-xs dark:text-gray-400'>
+        <p className='font-pretendard text-caption tracking-[0.02em] text-gray-500 md:text-xs dark:text-gray-400'>
           © {new Date().getFullYear()} Bang Eunsu
         </p>
         <div className='mt-0.5 flex h-4 items-center justify-center'>
           {version ? (
-            <p className='text-caption font-medium text-gray-500 tabular-nums dark:text-gray-400'>
-              {version}
-            </p>
+            <p className='text-caption text-gray-500 tabular-nums dark:text-gray-400'>{version}</p>
           ) : (
             <span
               aria-hidden='true'

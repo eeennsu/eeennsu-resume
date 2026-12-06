@@ -66,6 +66,7 @@ export const ko = {
     activityInProgress: '진행 중',
     problemLabel: '문제',
     solutionLabel: '해결',
+    noteAriaLabel: '회사 참고 정보',
   },
   lastUpdate: {
     label: '마지막 업데이트',

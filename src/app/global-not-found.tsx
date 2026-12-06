@@ -19,7 +19,7 @@ const GlobalNotFound = () => (
     <head>
       <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
     </head>
-    <body className='bg-background text-foreground font-pretendard antialiased'>
+    <body className='bg-background text-foreground font-pretendard flex min-h-dvh flex-col justify-center antialiased'>
       <NotFoundView />
     </body>
   </html>

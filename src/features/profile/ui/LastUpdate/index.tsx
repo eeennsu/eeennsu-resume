@@ -61,10 +61,9 @@ const LastUpdate: FC = () => {
             {formattedDate} ({dDayLabel})
           </span>
         ) : (
-          <span
-            className='h-5 w-40 animate-pulse rounded bg-gray-200/70 dark:bg-gray-800/70'
-            aria-label={dict.lastUpdate.loading}
-          />
+          <span className='h-5 w-40 animate-pulse rounded bg-gray-200/70 dark:bg-gray-800/70'>
+            <span className='sr-only'>{dict.lastUpdate.loading}</span>
+          </span>
         )}
       </div>
     </div>

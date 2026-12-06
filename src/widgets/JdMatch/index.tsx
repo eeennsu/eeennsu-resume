@@ -12,7 +12,7 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { FC, FormEvent, ReactNode, useEffect, useRef, useState } from 'react';
 
-import Turnstile from '@features/ai-chat/ui/Turnstile';
+import Turnstile, { type TurnstileStatus } from '@features/ai-chat/ui/Turnstile';
 import { useJdMatch } from '@features/jd-match/model/JdMatchContext';
 
 import ErrorBoundary from '@shared/components/ErrorBoundary';
@@ -145,7 +145,7 @@ const JdMatch: FC<Props> = ({ locale, labels }) => {
   const [stepIndex, setStepIndex] = useState(0);
 
   const [token, setToken] = useState<string | null>(null);
-  const [interactive, setInteractive] = useState(false);
+  const [turnstileStatus, setTurnstileStatus] = useState<TurnstileStatus>('idle');
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
@@ -266,7 +266,7 @@ const JdMatch: FC<Props> = ({ locale, labels }) => {
           <DialogDescription className='text-xs'>{labels.description}</DialogDescription>
         </DialogHeader>
 
-        <div className='flex flex-1 flex-col gap-4 overflow-y-auto scroll-smooth px-5 py-5 sm:px-6'>
+        <div className='flex flex-1 flex-col gap-4 overflow-y-auto overscroll-contain scroll-smooth px-5 py-5 sm:px-6'>
           {/* 입력 */}
           <form onSubmit={onSubmit} className='flex flex-col gap-3'>
             <textarea
@@ -277,11 +277,11 @@ const JdMatch: FC<Props> = ({ locale, labels }) => {
               rows={8}
               maxLength={8000}
               disabled={loading}
-              className='border-border bg-background w-full resize-none rounded-xl border px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:opacity-60 dark:focus-visible:outline-blue-400'
+              className='border-border bg-background w-full resize-none rounded-xl border px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:opacity-60 max-md:text-base dark:focus-visible:outline-blue-400'
             />
 
             <div className='flex flex-wrap items-center gap-2'>
-              {turnstileBlocked && !interactive && (
+              {turnstileBlocked && turnstileStatus === 'idle' && (
                 <p role='status' className='text-caption text-muted-foreground'>
                   {labels.verifying}
                 </p>
@@ -291,13 +291,13 @@ const JdMatch: FC<Props> = ({ locale, labels }) => {
                   siteKey={SITE_KEY}
                   onToken={setToken}
                   resetSignal={resetSignal}
-                  onInteractiveChange={setInteractive}
+                  onStatusChange={setTurnstileStatus}
                 />
               )}
               <button
                 type='submit'
                 disabled={loading || !jd.trim() || turnstileBlocked}
-                className='bg-foreground text-background ml-auto flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50'
+                className='bg-foreground text-background ml-auto flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50'
               >
                 {loading ? labels.analyzing : labels.analyze}
               </button>
@@ -368,7 +368,7 @@ const JdMatch: FC<Props> = ({ locale, labels }) => {
               <button
                 type='button'
                 onClick={() => void analyze()}
-                className='bg-foreground text-background cursor-pointer rounded-full px-5 py-2 text-sm font-medium transition-colors hover:opacity-90'
+                className='bg-foreground text-background cursor-pointer rounded-full px-5 py-2 text-sm font-medium transition-opacity hover:opacity-90'
               >
                 {labels.analyze}
               </button>

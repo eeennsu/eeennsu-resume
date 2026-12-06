@@ -61,7 +61,7 @@ const TagCloudFilter: FC<Props> = ({ tagStats, activeTag, allLabel }) => {
               )}
             >
               <span>{tag.name}</span>
-              <span className='tabular-nums opacity-70'>{tag.count}</span>
+              <span className='tabular-nums opacity-80'>{tag.count}</span>
             </Link>
           </li>
         );

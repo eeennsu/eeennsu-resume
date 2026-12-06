@@ -140,7 +140,7 @@ const ProblemSolution: FC<ProblemSolutionProps> = ({
 }) => (
   <div className='bg-muted/40 px-4 py-3.5 md:px-5 md:py-4'>
     <div className='flex flex-col gap-1.5 md:flex-row md:gap-5'>
-      <span className='text-body-s shrink-0 font-semibold text-rose-600 md:mt-0.75 md:w-16 dark:text-rose-400'>
+      <span className='text-body-s shrink-0 font-semibold text-rose-700 md:mt-0.75 md:w-16 dark:text-rose-400'>
         {problemLabel}
       </span>
       <div className='text-body-m flex-1 leading-[1.75] break-keep text-gray-700 dark:text-gray-300'>

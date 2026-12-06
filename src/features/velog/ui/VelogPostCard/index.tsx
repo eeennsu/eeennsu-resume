@@ -21,7 +21,7 @@ const VelogPostCard: FC<Props> = ({ post, isRecent, recentLabel, children }) => 
       className='flex flex-col gap-2'
     >
       <div className='flex items-baseline justify-between gap-4'>
-        <h3 className='text-foreground inline-flex items-baseline gap-2 text-base leading-snug font-semibold text-pretty break-keep md:text-lg'>
+        <h3 className='text-foreground inline-flex items-baseline gap-2 text-base leading-snug font-semibold text-pretty wrap-anywhere break-keep md:text-lg'>
           {post.title}
           {isRecent && recentLabel && (
             <span className='text-caption shrink-0 rounded-full bg-rose-600 px-1.5 py-0.5 font-semibold text-white'>
