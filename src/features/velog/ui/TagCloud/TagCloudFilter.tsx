@@ -28,14 +28,14 @@ const TagCloudFilter: FC<Props> = ({ tagStats, activeTag, allLabel }) => {
   };
 
   return (
-    <ul className='flex flex-wrap gap-2'>
-      <li>
+    <ul className='flex flex-wrap gap-2 max-md:flex-nowrap max-md:overflow-x-auto max-md:px-1 max-md:py-1'>
+      <li className='shrink-0'>
         <Link
           href={buildHref(null)}
           scroll={false}
           aria-current={activeTag === null ? 'true' : undefined}
           className={cn(
-            'inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-medium transition-colors',
+            'inline-flex items-center rounded-full border px-2.5 py-1.5 text-xs font-medium transition-colors',
             activeTag === null
               ? 'border-gray-900 bg-gray-900 text-white dark:border-gray-100 dark:bg-gray-100 dark:text-gray-900'
               : 'border-border bg-white text-gray-700 hover:border-gray-300 dark:bg-gray-950/40 dark:text-gray-300 dark:hover:border-gray-700',
@@ -48,13 +48,13 @@ const TagCloudFilter: FC<Props> = ({ tagStats, activeTag, allLabel }) => {
         const isActive = tag.name === activeTag;
         const palette = getPaletteForSkill(mapTagToSkillId(tag.name));
         return (
-          <li key={tag.name}>
+          <li key={tag.name} className='shrink-0'>
             <Link
               href={buildHref(tag.name)}
               scroll={false}
               aria-current={isActive ? 'true' : undefined}
               className={cn(
-                'inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors',
+                'inline-flex items-center gap-1 rounded-full border px-2.5 py-1.5 text-xs font-medium transition-colors',
                 isActive
                   ? 'border-gray-900 bg-gray-900 text-white dark:border-gray-100 dark:bg-gray-100 dark:text-gray-900'
                   : `${palette.chip} ${palette.border} hover:brightness-95`,

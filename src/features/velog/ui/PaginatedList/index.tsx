@@ -37,7 +37,9 @@ const PaginatedList: FC<Props> = ({
     <div className='flex flex-col gap-6'>
       <ul className={cn('grid gap-4 md:grid-cols-2', className)}>
         {visible.map(({ key, node }) => (
-          <li key={key}>{node}</li>
+          <li key={key} className='flex'>
+            {node}
+          </li>
         ))}
       </ul>
       {total > initial && (

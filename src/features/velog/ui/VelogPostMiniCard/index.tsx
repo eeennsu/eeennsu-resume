@@ -30,8 +30,7 @@ const VelogPostMiniCard: FC<Props> = ({ post, isRecent, recentLabel }) => (
         {dayjs(post.releasedAt).format('YYYY.MM.DD')}
       </time>
       {isRecent && recentLabel && (
-        <span className='inline-flex shrink-0 items-center gap-1 rounded-full border border-rose-400/60 px-1.5 py-0.5 text-[9.5px] font-semibold tracking-wider text-rose-500 uppercase dark:border-rose-400/40 dark:text-rose-300'>
-          <span aria-hidden className='size-1 rounded-full bg-rose-500 dark:bg-rose-400' />
+        <span className='text-caption shrink-0 rounded-full bg-rose-600 px-1.5 py-0.5 font-semibold text-white'>
           {recentLabel}
         </span>
       )}
