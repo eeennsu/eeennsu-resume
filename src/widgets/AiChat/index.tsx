@@ -58,6 +58,7 @@ const AiChat: FC<Props> = ({ locale, labels }) => {
   const [resetSignal, setResetSignal] = useState(0);
 
   const [token, setToken] = useState<string | null>(null);
+  const [interactive, setInteractive] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
 
@@ -298,11 +299,6 @@ const AiChat: FC<Props> = ({ locale, labels }) => {
 
             {/* 입력 */}
             <form onSubmit={onSubmit} className='border-border border-t p-3'>
-              {turnstileBlocked && (
-                <p role='status' className='text-caption text-muted-foreground mb-2'>
-                  {labels.verifying}
-                </p>
-              )}
               <div className='flex items-center gap-2'>
                 <input
                   value={input}
@@ -323,7 +319,17 @@ const AiChat: FC<Props> = ({ locale, labels }) => {
 
               {SITE_KEY && (
                 <div className='mt-2'>
-                  <Turnstile siteKey={SITE_KEY} onToken={setToken} resetSignal={resetSignal} />
+                  {turnstileBlocked && !interactive && (
+                    <p role='status' className='text-caption text-muted-foreground'>
+                      {labels.verifying}
+                    </p>
+                  )}
+                  <Turnstile
+                    siteKey={SITE_KEY}
+                    onToken={setToken}
+                    resetSignal={resetSignal}
+                    onInteractiveChange={setInteractive}
+                  />
                 </div>
               )}
             </form>

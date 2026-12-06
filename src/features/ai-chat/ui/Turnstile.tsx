@@ -11,6 +11,8 @@ interface TurnstileApi {
       'callback': (token: string) => void;
       'error-callback'?: () => void;
       'expired-callback'?: () => void;
+      'before-interactive-callback'?: () => void;
+      'after-interactive-callback'?: () => void;
       'size'?: 'normal' | 'flexible' | 'compact';
       'appearance'?: 'always' | 'execute' | 'interaction-only';
     },
@@ -31,9 +33,11 @@ interface Props {
   onToken: (token: string | null) => void;
   // 값이 바뀔 때마다 위젯을 reset 해 새 토큰을 발급받는다(토큰은 단발성).
   resetSignal: number;
+  // 위젯이 방문자 조작을 요구하는 동안 true. 부모가 '확인 중' 표시를 숨기는 데 쓴다.
+  onInteractiveChange?: (interactive: boolean) => void;
 }
 
-const Turnstile: FC<Props> = ({ siteKey, onToken, resetSignal }) => {
+const Turnstile: FC<Props> = ({ siteKey, onToken, resetSignal, onInteractiveChange }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
 
@@ -46,6 +50,8 @@ const Turnstile: FC<Props> = ({ siteKey, onToken, resetSignal }) => {
       'callback': onToken,
       'error-callback': () => onToken(null),
       'expired-callback': () => onToken(null),
+      'before-interactive-callback': () => onInteractiveChange?.(true),
+      'after-interactive-callback': () => onInteractiveChange?.(false),
     });
   };
 

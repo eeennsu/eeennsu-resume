@@ -145,6 +145,7 @@ const JdMatch: FC<Props> = ({ locale, labels }) => {
   const [stepIndex, setStepIndex] = useState(0);
 
   const [token, setToken] = useState<string | null>(null);
+  const [interactive, setInteractive] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
@@ -268,11 +269,6 @@ const JdMatch: FC<Props> = ({ locale, labels }) => {
         <div className='flex flex-1 flex-col gap-4 overflow-y-auto scroll-smooth px-5 py-5 sm:px-6'>
           {/* 입력 */}
           <form onSubmit={onSubmit} className='flex flex-col gap-3'>
-            {turnstileBlocked && (
-              <p role='status' className='text-caption text-muted-foreground mb-2'>
-                {labels.verifying}
-              </p>
-            )}
             <textarea
               ref={textareaRef}
               value={jd}
@@ -284,16 +280,24 @@ const JdMatch: FC<Props> = ({ locale, labels }) => {
               className='border-border bg-background w-full resize-none rounded-xl border px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:opacity-60 dark:focus-visible:outline-blue-400'
             />
 
-            <div className='flex flex-wrap items-center justify-between gap-2'>
-              {SITE_KEY ? (
-                <Turnstile siteKey={SITE_KEY} onToken={setToken} resetSignal={resetSignal} />
-              ) : (
-                <span />
+            <div className='flex flex-wrap items-center gap-2'>
+              {turnstileBlocked && !interactive && (
+                <p role='status' className='text-caption text-muted-foreground'>
+                  {labels.verifying}
+                </p>
+              )}
+              {SITE_KEY && (
+                <Turnstile
+                  siteKey={SITE_KEY}
+                  onToken={setToken}
+                  resetSignal={resetSignal}
+                  onInteractiveChange={setInteractive}
+                />
               )}
               <button
                 type='submit'
                 disabled={loading || !jd.trim() || turnstileBlocked}
-                className='bg-foreground text-background flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50'
+                className='bg-foreground text-background ml-auto flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50'
               >
                 {loading ? labels.analyzing : labels.analyze}
               </button>
