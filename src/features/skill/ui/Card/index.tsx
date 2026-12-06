@@ -3,9 +3,8 @@ import { FC } from 'react';
 import SkillBadge from '@features/skill/ui/SkillBadge';
 
 import RelatedPostsInline from '@shared/components/CrossLinkBadge/RelatedPostsInline';
-import { CORE_SKILL_IDS, type SkillId } from '@shared/consts/skills';
+import type { SkillId } from '@shared/consts/skills';
 import type { Locale } from '@shared/i18n/config';
-import { mapLabelToSkillId } from '@shared/utils/utilMapTagToSkill';
 
 export interface SkillLabelInfo {
   count: number;
@@ -33,8 +32,6 @@ const SkillCard: FC<Props> = ({ name, detailList, labelSkills, locale, inlineAri
       <ul className='flex flex-wrap gap-x-2 gap-y-2 md:col-span-5'>
         {detailList.map((detail, index) => {
           const info = labelSkills?.[detail];
-          const skillId = info?.skillId ?? mapLabelToSkillId(detail);
-          const isCore = !!skillId && CORE_SKILL_IDS.includes(skillId);
           const slot =
             info && locale && inlineAria ? (
               <RelatedPostsInline
@@ -44,7 +41,7 @@ const SkillCard: FC<Props> = ({ name, detailList, labelSkills, locale, inlineAri
                 ariaLabel={inlineAria}
               />
             ) : undefined;
-          return <SkillBadge key={index} label={detail} slot={slot} isCore={isCore} />;
+          return <SkillBadge key={index} label={detail} slot={slot} />;
         })}
       </ul>
     </div>
