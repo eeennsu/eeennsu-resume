@@ -46,7 +46,7 @@ const Header: FC<Props> = ({ isHeaderVisible, isNewVelogPost }) => {
             isHeaderVisible ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0',
           )}
         >
-          <p className='font-pretendard text-sm font-bold tracking-tight whitespace-nowrap text-gray-900 sm:text-2xl sm:font-semibold dark:text-gray-100'>
+          <p className='font-pretendard text-sm font-bold tracking-tight whitespace-nowrap text-gray-900 sm:text-2xl sm:font-semibold sm:text-gray-800 dark:text-gray-100'>
             {dict.jsonLd.name}
           </p>
           <span className='hidden text-sm text-gray-700 sm:inline dark:text-gray-400'>

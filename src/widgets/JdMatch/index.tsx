@@ -254,13 +254,15 @@ const JdMatch: FC<Props> = ({ locale, labels }) => {
                   </ol>
                 </div>
               }
+              asChild
             >
-              <span
+              <button
+                type='button'
                 aria-label={labels.flow.ariaLabel}
                 className='text-muted-foreground hover:text-foreground -m-1 inline-flex cursor-help items-center justify-center p-1 transition-colors'
               >
                 <Info className='size-3.5' aria-hidden />
-              </span>
+              </button>
             </SharedTooltip>
           </DialogTitle>
           <DialogDescription className='text-xs'>{labels.description}</DialogDescription>
