@@ -7,6 +7,7 @@ interface IProps {
   asChild?: boolean;
 }
 
+// asChild의 자식은 'use client' 파일에서 만든다. 서버 컴포넌트가 넘긴 요소는 수화 때 Radix Slot이 그리지 못해 불일치가 난다.
 const SharedTooltip: FC<PropsWithChildren<IProps>> = ({ content, asChild, children }) => {
   return (
     <Tooltip delayDuration={200}>

@@ -96,7 +96,7 @@ const ActivityCard: FC<Props> = ({
                         return (
                           <li
                             key={k}
-                            className='text-body-m list-outside list-disc leading-relaxed text-gray-700 marker:text-gray-300 dark:text-gray-300 dark:marker:text-gray-600'
+                            className='text-body-m list-outside list-disc leading-relaxed break-keep text-gray-700 marker:text-gray-300 dark:text-gray-300 dark:marker:text-gray-600'
                           >
                             <Markdown>{detail}</Markdown>
                           </li>

@@ -182,7 +182,7 @@ body        → font-pretendard  (한글 본문 전체)
 - 섹션 제목 `text-2xl`, 활동 제목 `text-body-m`.
 - 문제·해결 라벨은 `font-semibold`에 대문자·`tracking-eyebrow` 없이 쓴다. 문제 `text-rose-700 dark:text-rose-400`, 해결 `text-blue-700 dark:text-blue-400` ([ActivityCard](../src/features/experience/ui/ActivityCard/index.tsx)). 문제 라벨은 `bg-muted/40` 위에서 rose-600이 4.3:1로 AA에 못 미쳐 rose-700으로 올렸다.
 - 경력 성과 줄의 굵은 수치는 줄 안에서 끊기지 않는다 (`[&_strong]:whitespace-nowrap`).
-- 모바일 헤더 이름 `text-sm font-bold text-gray-900`(`sm:text-2xl sm:font-semibold sm:text-gray-800`), 모바일 nav 링크 `max-sm:px-2` ([Header](../src/widgets/Header/index.tsx)). nav 링크(`font-medium text-gray-700`)와는 굵기·색으로 가른다. 크기는 올리지 않는다: 스크롤바가 있는 375px 폭에서 영문 이름 옆 여유가 0px이다.
+- 모바일 헤더 이름 `text-sm font-bold text-gray-900`(`sm:text-2xl sm:font-semibold sm:text-gray-800`), 모바일 nav 링크 `max-sm:px-2` ([Header](../src/widgets/Header/index.tsx)). nav 링크(`font-medium text-gray-700`)와는 굵기·색으로 가른다. 크기는 올리지 않는다: 스크롤바가 있는 375px 폭에서 영문 이름 옆 여유가 0px이다. 헤더가 숨은 상태의 nav 묶음에는 `rounded-lg bg-white/70 backdrop-blur-md dark:bg-gray-950/60`을 건다: 프로필 사진의 흰 배경 위에서도 글자가 읽힌다.
 
 ### 자간 / 행간 / 한글 처리
 

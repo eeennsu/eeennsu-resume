@@ -1,12 +1,12 @@
 import dayjs from 'dayjs';
-import { CircleHelp } from 'lucide-react';
 import type { FC } from 'react';
 
-import SharedTooltip from '@shared/components/Tooltip';
 import type { Locale } from '@shared/i18n/config';
 import { getDictionary } from '@shared/i18n/dictionaries';
 import { getCompanyServiceDuration } from '@shared/libs/date';
 import { ICompanyExperience } from '@shared/types/subjects';
+
+import NoteTooltip from './NoteTooltip';
 
 type Props = {
   experience: ICompanyExperience;
@@ -21,7 +21,7 @@ const toYearMonth = (date: string) => {
 
 const ExperienceHead: FC<Props> = ({ experience, locale }) => {
   const dict = getDictionary(locale);
-  const showNote = !!experience.endDate && !!experience.note?.description;
+  const noteDescription = experience.endDate ? experience.note?.description : undefined;
 
   const duration = experience.endDate
     ? getCompanyServiceDuration(experience.startDate, experience.endDate, locale)
@@ -40,16 +40,8 @@ const ExperienceHead: FC<Props> = ({ experience, locale }) => {
         <h3 className='text-foreground text-[22px] font-semibold tracking-tight md:text-[26px]'>
           {experience.companyName}
         </h3>
-        {showNote && (
-          <SharedTooltip content={experience.note!.description} asChild>
-            <button
-              type='button'
-              aria-label={dict.experience.noteAriaLabel}
-              className='-m-2 inline-flex cursor-help items-center justify-center p-2 text-gray-500 transition-colors hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300'
-            >
-              <CircleHelp className='size-4' aria-hidden />
-            </button>
-          </SharedTooltip>
+        {noteDescription && (
+          <NoteTooltip content={noteDescription} ariaLabel={dict.experience.noteAriaLabel} />
         )}
       </div>
 
