@@ -1,4 +1,5 @@
 - name: thinkit
+  icon: terminal
   descriptionList:
     - Claude Code plugin that scaffolds a repo's harness and audits it against the same rules
   githubLink: https://github.com/eeennsu/thinkit
@@ -11,6 +12,7 @@
     - Astro
 
 - name: Bread And Source
+  icon: store
   descriptionList:
     - Site & back-office for an actual operating bakery (beta)
   githubLink: https://github.com/eeennsu/bns
@@ -26,6 +28,7 @@
     - Framer Motion
 
 - name: Eunsutory
+  icon: book-open
   descriptionList:
     - Personal retrospective & introduction blog
   githubLink: https://github.com/eeennsu/eunstory
@@ -37,6 +40,7 @@
     - Prisma
 
 - name: Scrama
+  icon: scan-search
   descriptionList:
     - Amazon web scraping site
   githubLink: https://github.com/eeennsu/scrama
@@ -48,6 +52,7 @@
     - Cheerio
 
 - name: Wasd Rental System
+  icon: package
   descriptionList:
     - Equipment rental system built for a university club
   githubLink: https://github.com/eeennsu/wasd-rental-system
@@ -60,6 +65,7 @@
     - TanStack Query
 
 - name: Eunimation
+  icon: clapperboard
   descriptionList:
     - Animation recommendation site
   githubLink: https://github.com/eeennsu/nextjs-animation-app
@@ -72,6 +78,7 @@
     - Zustand
 
 - name: Eunsuread
+  icon: message-square
   descriptionList:
     - Threads clone site
   githubLink: https://github.com/eeennsu/nextjs-thread

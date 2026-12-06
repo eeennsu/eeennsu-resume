@@ -33,8 +33,18 @@ export interface IActivityVelogMapping {
   excludeVelogSlugs?: string[];
 }
 
+export type PortfolioIcon =
+  | 'terminal'
+  | 'store'
+  | 'book-open'
+  | 'scan-search'
+  | 'package'
+  | 'clapperboard'
+  | 'message-square';
+
 export interface IPortfolio {
   name: string;
+  icon: PortfolioIcon;
   descriptionList: string[];
   githubLink: string;
   siteLink?: string;

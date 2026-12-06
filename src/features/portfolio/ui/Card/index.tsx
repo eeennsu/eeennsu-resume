@@ -1,19 +1,43 @@
-import { ArrowUpRight, Github } from 'lucide-react';
+import {
+  ArrowUpRight,
+  BookOpen,
+  Clapperboard,
+  Github,
+  MessageSquare,
+  Package,
+  ScanSearch,
+  Store,
+  Terminal,
+  type LucideIcon,
+} from 'lucide-react';
 import Link from 'next/link';
 import { FC } from 'react';
 
 import type { Locale } from '@shared/i18n/config';
 import { getDictionary } from '@shared/i18n/dictionaries';
 import { cn } from '@shared/shadcn-ui/utils';
+import type { PortfolioIcon } from '@shared/types/subjects';
 
 interface Props {
   name: string;
+  icon: PortfolioIcon;
+  isLast?: boolean;
   descriptionList: string[];
   githubLink: string;
   siteLink?: string;
   tools: string[];
   locale: Locale;
 }
+
+const ICONS: Record<PortfolioIcon, LucideIcon> = {
+  'terminal': Terminal,
+  'store': Store,
+  'book-open': BookOpen,
+  'scan-search': ScanSearch,
+  'package': Package,
+  'clapperboard': Clapperboard,
+  'message-square': MessageSquare,
+};
 
 const CTA_BASE =
   'inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors md:text-body-s';
@@ -34,6 +58,8 @@ const toPortfolioAnchor = (name: string) =>
 
 const PortfolioCard: FC<Props> = ({
   name,
+  icon,
+  isLast,
   descriptionList,
   githubLink,
   siteLink,
@@ -41,13 +67,24 @@ const PortfolioCard: FC<Props> = ({
   locale,
 }) => {
   const dict = getDictionary(locale);
+  const Icon = ICONS[icon];
   return (
     <div
       id={toPortfolioAnchor(name)}
-      className='target:animate-target-flash flex scroll-mt-24 flex-col gap-5 border-r border-b border-gray-100 p-7 transition-colors last:border-b-0 hover:border-blue-100 hover:bg-blue-50 max-md:border-r-0 md:gap-6 md:p-9 md:even:border-r-0 dark:border-gray-800 dark:hover:border-blue-500/20 dark:hover:bg-blue-500/10 md:[&:nth-last-child(-n+2)]:border-b-0 md:[&:nth-last-child(2):nth-child(odd)]:border-b-0'
+      className={cn(
+        'target:animate-target-flash flex scroll-mt-24 flex-col gap-5 border-r border-b border-gray-100 p-7 max-md:border-r-0 md:gap-6 md:p-9 md:even:border-r-0 dark:border-gray-800 md:[&:nth-last-child(-n+2)]:border-b-0',
+        isLast && 'max-md:border-b-0',
+      )}
     >
       <div className='flex flex-col gap-3'>
-        <h3 className='text-foreground text-lg font-semibold tracking-tight md:text-xl'>{name}</h3>
+        <div className='flex items-center gap-3'>
+          <span className='border-border bg-muted flex size-11 shrink-0 items-center justify-center rounded-xl border'>
+            <Icon className='size-5' aria-hidden='true' />
+          </span>
+          <h3 className='text-foreground text-lg font-semibold tracking-tight md:text-xl'>
+            {name}
+          </h3>
+        </div>
         <ul className='flex flex-col gap-1.5'>
           {descriptionList.map(description => (
             <li

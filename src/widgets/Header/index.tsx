@@ -103,7 +103,7 @@ const Header: FC<Props> = ({ isHeaderVisible, isNewVelogPost }) => {
           <div className='h-4 w-px bg-gray-300 dark:bg-gray-600' />
 
           <Link
-            href='https://github.com/eeennsu'
+            href={MY_PROFILE.GITHUB_URL}
             target='_blank'
             rel='noopener noreferrer'
             aria-label={`${dict.header.githubAriaLabel} (${dict.externalLink.newTab})`}

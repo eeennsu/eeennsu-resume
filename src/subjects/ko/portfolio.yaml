@@ -1,4 +1,5 @@
 - name: thinkit
+  icon: terminal
   descriptionList:
     - 레포 하네스를 세팅하고 같은 기준으로 감사하는 Claude Code 플러그인
   githubLink: https://github.com/eeennsu/thinkit
@@ -11,6 +12,7 @@
     - Astro
 
 - name: Bread And Source
+  icon: store
   descriptionList:
     - 실제 운영중인 베이커리의 사이트 & 백오피스 (beta)
   githubLink: https://github.com/eeennsu/bns
@@ -26,6 +28,7 @@
     - Framer Motion
 
 - name: Eunsutory
+  icon: book-open
   descriptionList:
     - 개인 회고 & 소개 블로그
   githubLink: https://github.com/eeennsu/eunstory
@@ -37,6 +40,7 @@
     - Prisma
 
 - name: Scrama
+  icon: scan-search
   descriptionList:
     - 아마존 웹 스크레핑 사이트
   githubLink: https://github.com/eeennsu/scrama
@@ -48,6 +52,7 @@
     - Cheerio
 
 - name: Wasd Rental System
+  icon: package
   descriptionList:
     - 대학교 동아리에서 제작한 장비 대여 시스템
   githubLink: https://github.com/eeennsu/wasd-rental-system
@@ -60,6 +65,7 @@
     - TanStack Query
 
 - name: Eunimation
+  icon: clapperboard
   descriptionList:
     - 애니메이션 추천 사이트
   githubLink: https://github.com/eeennsu/nextjs-animation-app
@@ -72,6 +78,7 @@
     - Zustand
 
 - name: Eunsuread
+  icon: message-square
   descriptionList:
     - Thread 클론 사이트
   githubLink: https://github.com/eeennsu/nextjs-thread

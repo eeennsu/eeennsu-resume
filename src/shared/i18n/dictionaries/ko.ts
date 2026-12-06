@@ -87,6 +87,9 @@ export const ko = {
   externalLink: {
     newTab: '새 창에서 열림',
   },
+  portfolio: {
+    moreOnGithub: 'GitHub에서 더 보기',
+  },
   footer: {
     thanks: 'Thanks for reading!',
   },

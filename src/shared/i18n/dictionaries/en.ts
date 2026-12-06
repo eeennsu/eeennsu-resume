@@ -87,6 +87,9 @@ export const en: Dictionary = {
   externalLink: {
     newTab: 'opens in new tab',
   },
+  portfolio: {
+    moreOnGithub: 'More on GitHub',
+  },
   footer: {
     thanks: 'Thanks for reading!',
   },
