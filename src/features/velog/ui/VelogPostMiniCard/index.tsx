@@ -25,7 +25,7 @@ const VelogPostMiniCard: FC<Props> = ({ post, isRecent, recentLabel }) => (
     <div className='flex items-baseline justify-between gap-3'>
       <time
         dateTime={post.releasedAt}
-        className='text-caption text-gray-500 tabular-nums dark:text-gray-500'
+        className='text-caption text-gray-500 tabular-nums dark:text-gray-400'
       >
         {dayjs(post.releasedAt).format('YYYY.MM.DD')}
       </time>

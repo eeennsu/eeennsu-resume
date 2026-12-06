@@ -43,7 +43,7 @@ const ActivityCard: FC<Props> = ({
       value={`activity-${index}`}
       className='border-border scroll-mt-24 overflow-hidden rounded-xl border bg-white px-5 transition-colors target:ring-2 target:ring-blue-400/60 target:ring-offset-2 hover:border-gray-300 data-[state=open]:border-gray-300 md:px-7 dark:bg-gray-950/40 dark:target:ring-blue-300/50 dark:target:ring-offset-gray-950 dark:hover:border-gray-700 dark:data-[state=open]:border-gray-700'
     >
-      <AccordionTrigger className='cursor-pointer gap-4 py-5 hover:no-underline motion-safe:active:scale-[0.997] md:py-6 [&>svg]:size-5 [&>svg]:text-gray-400 dark:[&>svg]:text-gray-500'>
+      <AccordionTrigger className='cursor-pointer gap-4 py-5 hover:no-underline motion-safe:active:scale-[0.997] md:py-6 [&>svg]:size-5 [&>svg]:text-gray-500 dark:[&>svg]:text-gray-400'>
         <div className='flex flex-1 flex-col gap-1.5 text-left'>
           {periodText && (
             <p className='text-muted-foreground md:text-body-s text-xs tracking-tight tabular-nums'>
@@ -51,7 +51,7 @@ const ActivityCard: FC<Props> = ({
             </p>
           )}
           <div className='flex items-baseline gap-4'>
-            <span className='shrink-0 text-base font-semibold tracking-[0.08em] text-blue-500 tabular-nums md:text-xl dark:text-blue-400'>
+            <span className='shrink-0 text-base font-semibold tracking-[0.08em] text-blue-600 tabular-nums md:text-xl dark:text-blue-400'>
               {String(index + 1).padStart(2, '0')}
             </span>
             <span className='text-foreground text-lg leading-snug font-semibold text-balance break-keep md:text-xl'>
@@ -75,7 +75,7 @@ const ActivityCard: FC<Props> = ({
                 className='flex flex-col gap-4 py-7 first:pt-0 last:pb-0 md:py-9'
               >
                 <h4 className='text-body-m text-foreground flex items-baseline gap-2.5 font-semibold text-pretty break-keep md:text-[17px]'>
-                  <span className='shrink-0 text-blue-500/80 tabular-nums dark:text-blue-400/90'>
+                  <span className='shrink-0 text-blue-600 tabular-nums dark:text-blue-400'>
                     {j + 1}.
                   </span>
                   <span className='flex-1'>
@@ -90,7 +90,7 @@ const ActivityCard: FC<Props> = ({
                         return (
                           <li
                             key={k}
-                            className='text-body-m list-outside list-disc leading-relaxed text-gray-800 marker:text-gray-300 dark:text-gray-200 dark:marker:text-gray-600'
+                            className='text-body-m list-outside list-disc leading-relaxed text-gray-700 marker:text-gray-300 dark:text-gray-300 dark:marker:text-gray-600'
                           >
                             <Markdown>{detail}</Markdown>
                           </li>
@@ -146,7 +146,7 @@ const ProblemSolution: FC<ProblemSolutionProps> = ({
       <span className='tracking-eyebrow shrink-0 text-[10.5px] font-semibold text-blue-500 uppercase md:mt-[5px] md:w-[68px] dark:text-blue-400'>
         {solutionLabel}
       </span>
-      <div className='text-body-m flex-1 leading-[1.75] text-gray-800 dark:text-gray-200'>
+      <div className='text-body-m flex-1 leading-[1.75] text-gray-700 dark:text-gray-300'>
         <Markdown>{solution}</Markdown>
       </div>
     </div>

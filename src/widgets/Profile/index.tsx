@@ -65,7 +65,7 @@ const ProfileWidget: FC<Props> = ({ locale }) => {
                   <span aria-hidden='true' className='text-gray-300 dark:text-gray-600'>
                     ·
                   </span>
-                  <span className='text-body-s text-gray-500 md:text-sm dark:text-gray-500'>
+                  <span className='text-body-s text-gray-500 md:text-sm dark:text-gray-400'>
                     {ageLabel}
                   </span>
                 </p>

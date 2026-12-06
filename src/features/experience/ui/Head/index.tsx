@@ -42,7 +42,7 @@ const ExperienceHead: FC<Props> = ({ experience, locale }) => {
         </h3>
         {showNote && (
           <SharedTooltip content={experience.note!.description}>
-            <span className='-m-2 inline-flex cursor-help items-center justify-center p-2 text-gray-400 transition-colors hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300'>
+            <span className='-m-2 inline-flex cursor-help items-center justify-center p-2 text-gray-500 transition-colors hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300'>
               <CircleHelp className='size-4' aria-hidden />
             </span>
           </SharedTooltip>

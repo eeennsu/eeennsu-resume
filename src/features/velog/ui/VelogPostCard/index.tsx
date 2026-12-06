@@ -31,7 +31,7 @@ const VelogPostCard: FC<Props> = ({ post, isRecent, recentLabel, children }) => 
         </h3>
         <time
           dateTime={post.releasedAt}
-          className='shrink-0 text-xs text-gray-500 tabular-nums dark:text-gray-500'
+          className='shrink-0 text-xs text-gray-500 tabular-nums dark:text-gray-400'
         >
           {dayjs(post.releasedAt).format('YYYY.MM.DD')}
         </time>

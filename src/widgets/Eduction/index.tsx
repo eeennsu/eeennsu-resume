@@ -44,7 +44,7 @@ const EducationWidget: FC<Props> = ({ locale }) => {
           {education?.activities.map((activity, index) => (
             <li
               key={index}
-              className='text-body-m flex gap-3 leading-relaxed break-keep text-gray-800 dark:text-gray-200'
+              className='text-body-m flex gap-3 leading-relaxed break-keep text-gray-700 dark:text-gray-300'
             >
               <span className='mt-2.5 size-1 shrink-0 rounded-full bg-blue-500/60 dark:bg-blue-400/70' />
               <span className='flex-1'>{activity}</span>

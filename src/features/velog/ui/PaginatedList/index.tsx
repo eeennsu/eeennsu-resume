@@ -44,7 +44,7 @@ const PaginatedList: FC<Props> = ({
         <div className='flex flex-col items-center gap-2'>
           <span
             aria-live='polite'
-            className='text-xs text-gray-500 tabular-nums dark:text-gray-500'
+            className='text-xs text-gray-500 tabular-nums dark:text-gray-400'
           >
             {showingLabel.replace('{{shown}}', String(shown)).replace('{{total}}', String(total))}
           </span>

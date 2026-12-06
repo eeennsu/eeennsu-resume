@@ -15,7 +15,7 @@ const MAX_PREVIEW = 3;
 const RelatedPostsBadge: FC<Props> = ({ posts, label, emptyLabel }) => {
   if (posts.length === 0) {
     if (!emptyLabel) return null;
-    return <p className='text-xs text-gray-500 dark:text-gray-500'>{emptyLabel}</p>;
+    return <p className='text-xs text-gray-500 dark:text-gray-400'>{emptyLabel}</p>;
   }
 
   const preview = posts.slice(0, MAX_PREVIEW);
