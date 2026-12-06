@@ -79,7 +79,11 @@ const SkillMap: FC<Props> = ({ archive, emptyLabel, countLabel }) => {
         {entries.map(({ skillId, posts }) => {
           const palette = getPaletteForSkill(skillId);
           return (
-            <li key={skillId} id={`skill-map-${skillId}`} className='w-full min-w-0 scroll-mt-24'>
+            <li
+              key={skillId}
+              id={`skill-map-${skillId}`}
+              className='w-full min-w-0 scroll-mt-24 rounded-xl target:ring-2 target:ring-blue-400/60 target:ring-offset-2 dark:target:ring-blue-300/50 dark:target:ring-offset-gray-950'
+            >
               <details className='group border-border block w-full min-w-full overflow-hidden rounded-xl border bg-white transition-colors open:border-gray-300 dark:bg-gray-950/40 open:dark:border-gray-700'>
                 <summary
                   className={cn(
