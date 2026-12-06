@@ -23,7 +23,7 @@ const iconButtonClass =
   'inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-gray-700 transition-colors hover:bg-gray-200/60 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-blue-500/60 focus-visible:ring-offset-2 focus-visible:outline-none dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-blue-400/60 dark:focus-visible:ring-offset-gray-950';
 
 const navLinkClass =
-  'relative cursor-pointer inline-flex whitespace-nowrap items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200/60 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-blue-500/60 focus-visible:ring-offset-2 focus-visible:outline-none dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-blue-400/60 dark:focus-visible:ring-offset-gray-950';
+  'relative cursor-pointer inline-flex whitespace-nowrap items-center gap-1.5 rounded-md px-2.5 max-sm:px-2 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200/60 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-blue-500/60 focus-visible:ring-offset-2 focus-visible:outline-none dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-blue-400/60 dark:focus-visible:ring-offset-gray-950';
 
 const Header: FC<Props> = ({ isHeaderVisible, isNewVelogPost }) => {
   const { locale } = useParams<{ locale: string }>();
@@ -46,7 +46,7 @@ const Header: FC<Props> = ({ isHeaderVisible, isNewVelogPost }) => {
             isHeaderVisible ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0',
           )}
         >
-          <p className='font-pretendard text-xl font-semibold tracking-tight whitespace-nowrap text-gray-800 sm:text-2xl dark:text-gray-100'>
+          <p className='font-pretendard text-sm font-semibold tracking-tight whitespace-nowrap text-gray-800 sm:text-2xl dark:text-gray-100'>
             {dict.jsonLd.name}
           </p>
           <span className='hidden text-sm text-gray-700 sm:inline dark:text-gray-400'>
