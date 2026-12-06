@@ -268,6 +268,11 @@ const JdMatch: FC<Props> = ({ locale, labels }) => {
         <div className='flex flex-1 flex-col gap-4 overflow-y-auto scroll-smooth px-5 py-5 sm:px-6'>
           {/* 입력 */}
           <form onSubmit={onSubmit} className='flex flex-col gap-3'>
+            {turnstileBlocked && (
+              <p role='status' className='text-caption text-muted-foreground mb-2'>
+                {labels.verifying}
+              </p>
+            )}
             <textarea
               ref={textareaRef}
               value={jd}
@@ -276,12 +281,14 @@ const JdMatch: FC<Props> = ({ locale, labels }) => {
               rows={8}
               maxLength={8000}
               disabled={loading}
-              className='border-border bg-background focus:ring-ring w-full resize-none rounded-xl border px-4 py-3 text-sm outline-none focus:ring-1 disabled:opacity-60'
+              className='border-border bg-background w-full resize-none rounded-xl border px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:opacity-60 dark:focus-visible:outline-blue-400'
             />
 
             <div className='flex items-center justify-between gap-3'>
               {SITE_KEY ? (
-                <Turnstile siteKey={SITE_KEY} onToken={setToken} resetSignal={resetSignal} />
+                <div className='has-[iframe]:mt-2'>
+                  <Turnstile siteKey={SITE_KEY} onToken={setToken} resetSignal={resetSignal} />
+                </div>
               ) : (
                 <span />
               )}

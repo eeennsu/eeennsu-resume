@@ -105,6 +105,8 @@ export const en: Dictionary = {
   },
   aiChat: {
     launcher: 'Ask about my resume',
+    launcherShort: 'Ask AI',
+    verifying: 'Verifying',
     title: 'AI Resume Chatbot',
     greeting: "Hi! Ask me anything about Bang Eunsu's experience, projects, or skills.",
     placeholder: 'e.g. What are the main projects?',
@@ -136,6 +138,7 @@ export const en: Dictionary = {
     placeholder: 'Paste the job description here…',
     analyze: 'Analyze',
     analyzing: 'Analyzing…',
+    verifying: 'Verifying',
     analyzingSteps: [
       'Reading the résumé…',
       'Digging into the job description…',

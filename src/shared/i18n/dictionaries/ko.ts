@@ -105,6 +105,8 @@ export const ko = {
   },
   aiChat: {
     launcher: '이력서에 질문하기',
+    launcherShort: 'AI에게 묻기',
+    verifying: '확인 중',
     title: 'AI 이력서 챗봇',
     greeting: '안녕하세요! 방은수님의 경력·프로젝트·기술에 대해 무엇이든 물어보세요.',
     placeholder: '예) 주요 프로젝트가 뭐야?',
@@ -136,6 +138,7 @@ export const ko = {
     placeholder: '채용공고 내용을 여기에 붙여넣어 주세요…',
     analyze: '분석하기',
     analyzing: '분석 중…',
+    verifying: '확인 중',
     analyzingSteps: [
       '이력서 정독 중…',
       '채용공고 뜯어보는 중…',

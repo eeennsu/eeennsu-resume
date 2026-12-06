@@ -12,6 +12,7 @@ interface TurnstileApi {
       'error-callback'?: () => void;
       'expired-callback'?: () => void;
       'size'?: 'normal' | 'flexible' | 'compact';
+      'appearance'?: 'always' | 'execute' | 'interaction-only';
     },
   ) => string;
   reset: (id?: string) => void;
@@ -41,6 +42,7 @@ const Turnstile: FC<Props> = ({ siteKey, onToken, resetSignal }) => {
     widgetIdRef.current = window.turnstile.render(containerRef.current, {
       'sitekey': siteKey,
       'size': 'flexible',
+      'appearance': 'interaction-only',
       'callback': onToken,
       'error-callback': () => onToken(null),
       'expired-callback': () => onToken(null),

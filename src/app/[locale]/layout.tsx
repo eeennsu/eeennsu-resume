@@ -188,7 +188,7 @@ export default async function RootLayout({
         <ThemeProvider>
           <TooltipProvider>
             <JdMatchProvider>
-              <div className='flex min-h-screen flex-col'>
+              <div className='flex min-h-screen flex-col max-md:pb-16'>
                 <div className='3xl:max-w-7xl mx-auto max-w-(--breakpoint-xl) grow px-3 xl:px-0'>
                   {children}
                 </div>

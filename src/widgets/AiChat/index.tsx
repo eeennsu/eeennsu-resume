@@ -148,14 +148,19 @@ const AiChat: FC<Props> = ({ locale, labels }) => {
       {/* 플로팅 버튼 */}
       <button
         type='button'
-        aria-label={labels.launcher}
         onClick={() => setOpen(prev => !prev)}
         className={cn(
-          'fixed right-4 bottom-4 z-50 flex size-14 items-center justify-center rounded-full shadow-lg transition-colors',
+          'fixed right-3 bottom-3 z-50 flex size-12 items-center justify-center rounded-full shadow-lg transition-colors',
+          'md:right-4 md:bottom-4 md:h-12 md:w-auto md:gap-2 md:px-5 md:text-sm md:font-medium',
           'bg-foreground text-background hover:opacity-90',
         )}
       >
-        {open ? <X className='size-6' /> : <MessageCircle className='size-6' />}
+        {open ? (
+          <X className='size-5' aria-hidden='true' />
+        ) : (
+          <MessageCircle className='size-5' aria-hidden='true' />
+        )}
+        <span className='max-md:sr-only'>{open ? labels.close : labels.launcherShort}</span>
       </button>
 
       <AnimatePresence>
@@ -167,7 +172,7 @@ const AiChat: FC<Props> = ({ locale, labels }) => {
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: reduceMotion ? 0 : 0.18, ease: 'easeOut' }}
             className={cn(
-              'fixed right-4 bottom-24 z-50 flex max-h-[70vh] w-[min(92vw,380px)] flex-col overflow-hidden rounded-2xl border shadow-2xl',
+              'fixed right-4 bottom-24 z-50 flex max-h-[70vh] w-[min(92vw,380px)] flex-col overflow-hidden rounded-2xl border shadow-2xl max-md:right-3 max-md:bottom-18',
               'bg-background text-foreground border-border',
             )}
           >
@@ -293,13 +298,18 @@ const AiChat: FC<Props> = ({ locale, labels }) => {
 
             {/* 입력 */}
             <form onSubmit={onSubmit} className='border-border border-t p-3'>
+              {turnstileBlocked && (
+                <p role='status' className='text-caption text-muted-foreground mb-2'>
+                  {labels.verifying}
+                </p>
+              )}
               <div className='flex items-center gap-2'>
                 <input
                   value={input}
                   onChange={event => setInput(event.target.value)}
                   placeholder={labels.placeholder}
                   disabled={streaming || turnstileBlocked}
-                  className='border-border bg-background focus:ring-ring flex-1 rounded-full border px-3 py-2 text-sm outline-none focus:ring-1 disabled:cursor-not-allowed disabled:opacity-60'
+                  className='border-border bg-background flex-1 rounded-full border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:cursor-not-allowed disabled:opacity-60 dark:focus-visible:outline-blue-400'
                 />
                 <button
                   type='submit'
@@ -312,7 +322,7 @@ const AiChat: FC<Props> = ({ locale, labels }) => {
               </div>
 
               {SITE_KEY && (
-                <div className='mt-2'>
+                <div className='has-[iframe]:mt-2'>
                   <Turnstile siteKey={SITE_KEY} onToken={setToken} resetSignal={resetSignal} />
                 </div>
               )}
