@@ -65,7 +65,7 @@ const VelogArchiveWidget: FC<Props> = ({ locale, currentView, activeTag }) => {
       : '—';
 
   return (
-    <main className='flex flex-col gap-12 pt-10 pb-20 md:gap-16 md:pt-16'>
+    <main className='flex flex-col gap-12 pt-28 pb-20 md:gap-16 md:pt-34'>
       <header className='flex flex-col gap-5 px-6 md:mx-auto md:max-w-6xl md:px-12'>
         <Link
           href={`/${locale}`}

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { type FC } from 'react';
 
+import Header from '@widgets/Header';
 import VelogArchiveWidget from '@widgets/VelogArchive';
 
 import type { WritingsView } from '@features/velog/ui/TabTriggers';
@@ -9,6 +10,8 @@ import type { WritingsView } from '@features/velog/ui/TabTriggers';
 import { SITE_URL } from '@shared/consts/commons';
 import { DEFAULT_LOCALE, isLocale, LOCALES, type Locale } from '@shared/i18n/config';
 import { getDictionary } from '@shared/i18n/dictionaries';
+import { fetchVelogArchive } from '@shared/utils/utilFetchVelogArchive';
+import { isRecentPost } from '@shared/utils/utilIsRecentPost';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -57,7 +60,18 @@ const WritingsPage: FC<Props> = async ({ params, searchParams }) => {
   const currentView = resolveView(search.view);
   const activeTag = resolveTag(search.tag);
 
-  return <VelogArchiveWidget locale={locale} currentView={currentView} activeTag={activeTag} />;
+  const latestReleasedAt = fetchVelogArchive().posts.reduce<string | null>((latest, post) => {
+    if (!post.releasedAt) return latest;
+    if (!latest) return post.releasedAt;
+    return Date.parse(post.releasedAt) > Date.parse(latest) ? post.releasedAt : latest;
+  }, null);
+
+  return (
+    <>
+      <Header isHeaderVisible isNewVelogPost={isRecentPost(latestReleasedAt, Date.now())} />
+      <VelogArchiveWidget locale={locale} currentView={currentView} activeTag={activeTag} />
+    </>
+  );
 };
 
 export default WritingsPage;

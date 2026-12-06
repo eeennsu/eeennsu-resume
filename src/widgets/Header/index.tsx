@@ -33,9 +33,9 @@ const Header: FC<Props> = ({ isHeaderVisible, isNewVelogPost }) => {
   return (
     <header
       className={cn(
-        'fixed top-0 left-0 z-50 w-full transition-all duration-300 ease-out',
+        'fixed top-0 left-0 z-50 w-full transition-[background-color,box-shadow] duration-300 ease-out',
         isHeaderVisible
-          ? 'bg-white/30 shadow-md backdrop-blur-lg dark:bg-gray-950/40 dark:shadow-black/40'
+          ? 'bg-white/85 shadow-md backdrop-blur-lg dark:bg-gray-950/80 dark:shadow-black/40'
           : 'pointer-events-none bg-transparent',
       )}
     >
@@ -54,7 +54,12 @@ const Header: FC<Props> = ({ isHeaderVisible, isNewVelogPost }) => {
           </span>
         </div>
 
-        <div className='pointer-events-auto flex items-center gap-1 p-1 backdrop-blur-md'>
+        <div
+          className={cn(
+            'pointer-events-auto flex items-center gap-1 p-1',
+            isHeaderVisible && 'backdrop-blur-md',
+          )}
+        >
           <Link href={`/${locale}/writings`} className={navLinkClass}>
             {dict.writings.nav.link}
             {isNewVelogPost && (
