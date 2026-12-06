@@ -9,6 +9,8 @@ import type { IVelogArchive, IVelogPost } from '@shared/types/velog';
 import { getPaletteForSkill } from '@shared/utils/tagColor';
 import { mapTagToSkillId } from '@shared/utils/utilMapTagToSkill';
 
+import SkillMapArrival from './SkillMapArrival';
+
 interface Props {
   archive: IVelogArchive;
   emptyLabel: string;
@@ -69,9 +71,10 @@ const SkillMap: FC<Props> = ({ archive, emptyLabel, countLabel }) => {
       aria-labelledby='writings-skillmap-heading'
       className='flex flex-col gap-4 px-6 md:mx-auto md:max-w-6xl md:px-12'
     >
+      <SkillMapArrival />
       <h2
         id='writings-skillmap-heading'
-        className='text-sm font-semibold tracking-tight text-gray-800 dark:text-gray-200'
+        className='scroll-mt-24 text-sm font-semibold tracking-tight text-gray-800 dark:text-gray-200'
       >
         Skill Map
       </h2>
@@ -81,8 +84,8 @@ const SkillMap: FC<Props> = ({ archive, emptyLabel, countLabel }) => {
           return (
             <li
               key={skillId}
-              id={`skill-map-${skillId}`}
-              className='w-full min-w-0 scroll-mt-24 rounded-xl target:ring-2 target:ring-blue-400/60 target:ring-offset-2 dark:target:ring-blue-300/50 dark:target:ring-offset-gray-950'
+              data-skill-id={skillId}
+              className='w-full min-w-0 scroll-mt-24 rounded-xl data-arrived:ring-2 data-arrived:ring-blue-400/60 data-arrived:ring-offset-2 dark:data-arrived:ring-blue-300/50 dark:data-arrived:ring-offset-gray-950'
             >
               <details className='group border-border block w-full min-w-full overflow-hidden rounded-xl border bg-white transition-colors open:border-gray-300 dark:bg-gray-950/40 open:dark:border-gray-700'>
                 <summary
