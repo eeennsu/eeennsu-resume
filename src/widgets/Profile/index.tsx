@@ -13,6 +13,7 @@ import { getKoreanAge } from '@shared/libs/date';
 import { IProfile } from '@shared/types/subjects';
 import { loadSubjects } from '@shared/utils/utilFetchSubjects';
 import { fetchVelogArchive } from '@shared/utils/utilFetchVelogArchive';
+import { getLatestReleasedAt } from '@shared/utils/utilGetLatestReleasedAt';
 import { isRecentPost } from '@shared/utils/utilIsRecentPost';
 
 interface Props {
@@ -27,11 +28,7 @@ const ProfileWidget: FC<Props> = ({ locale }) => {
 
   const archive = fetchVelogArchive();
 
-  const latestVelogReleasedAt = archive.posts.reduce<string | null>((latest, post) => {
-    if (!post.releasedAt) return latest;
-    if (!latest) return post.releasedAt;
-    return Date.parse(post.releasedAt) > Date.parse(latest) ? post.releasedAt : latest;
-  }, null);
+  const latestVelogReleasedAt = getLatestReleasedAt(archive.posts);
   const isNewVelogPost = isRecentPost(latestVelogReleasedAt, Date.now());
 
   return (

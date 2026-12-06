@@ -11,6 +11,7 @@ import { SITE_URL } from '@shared/consts/commons';
 import { DEFAULT_LOCALE, isLocale, LOCALES, type Locale } from '@shared/i18n/config';
 import { getDictionary } from '@shared/i18n/dictionaries';
 import { fetchVelogArchive } from '@shared/utils/utilFetchVelogArchive';
+import { getLatestReleasedAt } from '@shared/utils/utilGetLatestReleasedAt';
 import { isRecentPost } from '@shared/utils/utilIsRecentPost';
 
 interface Props {
@@ -60,11 +61,7 @@ const WritingsPage: FC<Props> = async ({ params, searchParams }) => {
   const currentView = resolveView(search.view);
   const activeTag = resolveTag(search.tag);
 
-  const latestReleasedAt = fetchVelogArchive().posts.reduce<string | null>((latest, post) => {
-    if (!post.releasedAt) return latest;
-    if (!latest) return post.releasedAt;
-    return Date.parse(post.releasedAt) > Date.parse(latest) ? post.releasedAt : latest;
-  }, null);
+  const latestReleasedAt = getLatestReleasedAt(fetchVelogArchive().posts);
 
   return (
     <>
