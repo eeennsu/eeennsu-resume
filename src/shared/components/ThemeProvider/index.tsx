@@ -11,6 +11,8 @@ import {
   type PropsWithChildren,
 } from 'react';
 
+import { THEME_STORAGE_KEY } from '@shared/consts/theme';
+
 export type Theme = 'light' | 'dark' | 'system';
 export type ResolvedTheme = 'light' | 'dark';
 
@@ -19,8 +21,6 @@ interface ThemeContextValue {
   resolvedTheme: ResolvedTheme;
   setTheme: (theme: Theme) => void;
 }
-
-export const THEME_STORAGE_KEY = 'theme';
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 

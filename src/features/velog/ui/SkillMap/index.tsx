@@ -15,6 +15,7 @@ interface Props {
   archive: IVelogArchive;
   emptyLabel: string;
   countLabel: string;
+  title: string;
 }
 
 const SKILL_LABELS: Record<SkillId, string> = {
@@ -46,7 +47,7 @@ const groupPostsBySkill = (posts: IVelogPost[]): Map<SkillId, IVelogPost[]> => {
   return map;
 };
 
-const SkillMap: FC<Props> = ({ archive, emptyLabel, countLabel }) => {
+const SkillMap: FC<Props> = ({ archive, emptyLabel, countLabel, title }) => {
   const grouped = groupPostsBySkill(archive.posts);
   const entries = (Object.values(SKILL_KEYS) as SkillId[])
     .map(skillId => ({ skillId, posts: grouped.get(skillId) ?? [] }))
@@ -59,7 +60,7 @@ const SkillMap: FC<Props> = ({ archive, emptyLabel, countLabel }) => {
         className='text-muted-foreground mx-6 rounded-2xl border border-dashed border-gray-300 bg-white/50 px-6 py-10 text-center text-sm md:mx-auto md:max-w-6xl dark:border-gray-700 dark:bg-gray-950/40'
       >
         <h2 id='writings-skillmap-heading' className='sr-only'>
-          Skill Map
+          {title}
         </h2>
         {emptyLabel}
       </section>
@@ -76,7 +77,7 @@ const SkillMap: FC<Props> = ({ archive, emptyLabel, countLabel }) => {
         id='writings-skillmap-heading'
         className='scroll-mt-24 text-sm font-semibold tracking-tight text-gray-800 dark:text-gray-200'
       >
-        Skill Map
+        {title}
       </h2>
       <ul className='grid w-full grid-cols-1 gap-3 md:grid-cols-2'>
         {entries.map(({ skillId, posts }) => {

@@ -1,30 +1,16 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { FC } from 'react';
+import type { FC } from 'react';
+
+import NotFoundView from '@widgets/NotFound';
 
 import { DEFAULT_LOCALE } from '@shared/i18n/config';
 import { getDictionary } from '@shared/i18n/dictionaries';
 
-const dict = getDictionary(DEFAULT_LOCALE);
-
 export const metadata: Metadata = {
-  title: dict.notFoundMeta.title,
+  title: getDictionary(DEFAULT_LOCALE).notFoundMeta.title,
   robots: { index: false, follow: false },
 };
 
-const NotFound: FC = () => {
-  return (
-    <div className='flex flex-col items-center justify-center pt-10 text-center'>
-      <h2 className='text-foreground mb-2 text-3xl font-bold'>{dict.notFound.heading}</h2>
-      <p className='text-muted-foreground mb-4'>{dict.notFound.description}</p>
-      <Link
-        href={`/${DEFAULT_LOCALE}`}
-        className='text-blue-500 hover:underline dark:text-blue-400'
-      >
-        {dict.notFound.home}
-      </Link>
-    </div>
-  );
-};
+const NotFound: FC = () => <NotFoundView />;
 
 export default NotFound;

@@ -26,8 +26,8 @@ const EducationWidget: FC<Props> = ({ locale }) => {
     <AnimatedSection className='flex w-full max-md:flex-col max-md:gap-4'>
       <SectionTitle>{dict.sections.education}</SectionTitle>
       <div className='flex grow flex-col gap-6 md:gap-7'>
-        <header className='border-border flex flex-col gap-2 border-b pb-5 max-md:items-center md:flex-row md:items-end md:justify-between md:gap-6'>
-          <div className='flex flex-col gap-1 max-md:items-center md:flex-row md:items-baseline md:gap-3'>
+        <header className='border-border flex flex-col gap-2 border-b pb-5 md:flex-row md:items-end md:justify-between md:gap-6'>
+          <div className='flex flex-col gap-1 md:flex-row md:items-baseline md:gap-3'>
             <h3 className='text-foreground text-[22px] font-semibold tracking-tight md:text-[26px]'>
               {education?.schoolName}
             </h3>

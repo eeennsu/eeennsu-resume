@@ -185,6 +185,7 @@ export const en: Dictionary = {
       tags: '{{count}} tags',
     },
     skillMap: {
+      title: 'Skill Map',
       count: '{{count}} posts',
       empty: 'No skill-mapped writings yet. Tag your Velog posts to fill this in.',
     },

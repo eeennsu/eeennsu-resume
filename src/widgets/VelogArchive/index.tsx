@@ -120,7 +120,12 @@ const VelogArchiveWidget: FC<Props> = ({ locale, currentView, activeTag }) => {
         </section>
       ) : (
         <>
-          <SkillMap archive={archive} emptyLabel={t.skillMap.empty} countLabel={t.skillMap.count} />
+          <SkillMap
+            archive={archive}
+            title={t.skillMap.title}
+            emptyLabel={t.skillMap.empty}
+            countLabel={t.skillMap.count}
+          />
 
           <div className='flex flex-col gap-6'>
             <TabTriggers

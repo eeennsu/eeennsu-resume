@@ -37,7 +37,7 @@ const IntroduceWidget: FC<Props> = ({ locale }) => {
           ) : (
             <p
               key={index}
-              className='text-body-m text-muted-foreground leading-[1.85] text-pretty md:text-base'
+              className='text-body-m leading-[1.75] text-pretty text-gray-700 md:text-base dark:text-gray-300'
             >
               {intro}
             </p>

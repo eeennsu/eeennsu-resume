@@ -8,8 +8,9 @@ import JdMatch from '@widgets/JdMatch';
 
 import { JdMatchProvider } from '@features/jd-match/model/JdMatchContext';
 
-import ThemeProvider, { THEME_STORAGE_KEY } from '@shared/components/ThemeProvider';
+import ThemeProvider from '@shared/components/ThemeProvider';
 import { SITE_URL } from '@shared/consts/commons';
+import { THEME_INIT_SCRIPT } from '@shared/consts/theme';
 import { pretendard } from '@shared/font/fonts';
 import {
   DEFAULT_LOCALE,
@@ -29,6 +30,8 @@ const openSans = Open_Sans({
   display: 'swap',
   variable: '--font-open-sans',
 });
+
+export const dynamicParams = false;
 
 export const generateStaticParams = () => LOCALES.map(locale => ({ locale }));
 
@@ -120,8 +123,6 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const themeInitScript = `(function(){try{var k='${THEME_STORAGE_KEY}';var s=localStorage.getItem(k);var t=(s==='light'||s==='dark'||s==='system')?s:'system';var d=window.matchMedia('(prefers-color-scheme: dark)').matches;var r=t==='system'?(d?'dark':'light'):t;var e=document.documentElement;if(r==='dark')e.classList.add('dark');e.style.colorScheme=r;}catch(_){}})();`;
-
 export default async function RootLayout({
   children,
   params,
@@ -174,7 +175,7 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className='bg-background text-foreground font-pretendard antialiased'>
         <script

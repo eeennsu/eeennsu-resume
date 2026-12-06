@@ -57,7 +57,7 @@ export const ko = {
     settingsAriaLabel: '설정',
     settingsLanguage: '언어',
     settingsTheme: '테마',
-    jdMatchLink: 'JD Match',
+    jdMatchLink: 'JD 맞춤 분석',
   },
   experience: {
     present: '현재',
@@ -69,8 +69,8 @@ export const ko = {
   },
   lastUpdate: {
     label: '마지막 업데이트',
-    dDayPositive: 'D + {{days}}',
-    dDayZero: 'D - Day',
+    dDayPositive: '{{days}}일 전',
+    dDayZero: '오늘',
     loading: '업데이트 정보 불러오는 중',
   },
   notFound: {
@@ -185,6 +185,7 @@ export const ko = {
       tags: '태그 {{count}}개',
     },
     skillMap: {
+      title: '스킬 맵',
       count: '{{count}}편',
       empty: '아직 스킬에 매칭된 글이 없습니다. 태그를 정리하면 자동으로 채워집니다.',
     },
