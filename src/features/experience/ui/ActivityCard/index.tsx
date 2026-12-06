@@ -60,7 +60,7 @@ const ActivityCard: FC<Props> = ({
             </span>
           </div>
           {summary && (
-            <div className='text-body-s md:text-body-m text-muted-foreground [&_strong]:text-foreground pl-10 break-keep md:pl-11 [&_strong]:font-semibold [&_strong]:tabular-nums'>
+            <div className='text-body-s md:text-body-m text-muted-foreground [&_strong]:text-foreground pl-10 break-keep md:pl-11 [&_strong]:font-semibold [&_strong]:whitespace-nowrap [&_strong]:tabular-nums'>
               <Markdown>{summary}</Markdown>
             </div>
           )}
@@ -140,19 +140,19 @@ const ProblemSolution: FC<ProblemSolutionProps> = ({
 }) => (
   <div className='bg-muted/40 px-4 py-3.5 md:px-5 md:py-4'>
     <div className='flex flex-col gap-1.5 md:flex-row md:gap-5'>
-      <span className='text-body-s shrink-0 font-semibold text-rose-600 md:mt-[3px] md:w-16 dark:text-rose-400'>
+      <span className='text-body-s shrink-0 font-semibold text-rose-600 md:mt-0.75 md:w-16 dark:text-rose-400'>
         {problemLabel}
       </span>
-      <div className='text-body-m flex-1 leading-[1.75] text-gray-700 dark:text-gray-300'>
+      <div className='text-body-m flex-1 leading-[1.75] break-keep text-gray-700 dark:text-gray-300'>
         <Markdown>{problem}</Markdown>
       </div>
     </div>
     <div className='my-3 h-px bg-gray-200/70 md:my-3.5 dark:bg-gray-700/60' />
     <div className='flex flex-col gap-1.5 md:flex-row md:gap-5'>
-      <span className='text-body-s shrink-0 font-semibold text-blue-700 md:mt-[3px] md:w-16 dark:text-blue-400'>
+      <span className='text-body-s shrink-0 font-semibold text-blue-700 md:mt-0.75 md:w-16 dark:text-blue-400'>
         {solutionLabel}
       </span>
-      <div className='text-body-m flex-1 leading-[1.75] text-gray-700 dark:text-gray-300'>
+      <div className='text-body-m flex-1 leading-[1.75] break-keep text-gray-700 dark:text-gray-300'>
         <Markdown>{solution}</Markdown>
       </div>
     </div>
