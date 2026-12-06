@@ -99,11 +99,10 @@ className = 'bg-foreground text-background'; // primary CTA
 
 ### 3-2. 브랜드 액센트
 
-**blue-500 / dark:blue-400** — 유일한 브랜드 컬러.
+**blue** — 유일한 브랜드 컬러. 글자는 흰 배경 대비를 맞추려고 채움보다 한 단계 진하게 쓴다 (권장안).
 
-- 섹션 제목: [SectionTitle](../src/shared/components/SectionTitle/index.tsx)
-- 스킬 카테고리 라벨: [SkillCard](../src/features/skill/ui/Card/index.tsx)
-- 활동 넘버링: [ActivityCard](../src/features/experience/ui/ActivityCard/index.tsx)
+- 글자: `text-blue-600 dark:text-blue-400`. 대상은 섹션 제목 글자([SectionTitle](../src/shared/components/SectionTitle/index.tsx)), 활동·항목 번호([ActivityCard](../src/features/experience/ui/ActivityCard/index.tsx)), 링크 글자. 스킬 카테고리 라벨([SkillCard](../src/features/skill/ui/Card/index.tsx))은 `text-blue-600 dark:text-blue-300`
+- 막대·채움 전용: `bg-blue-500 dark:bg-blue-400` (섹션 제목 옆 막대 등). `blue-500`을 글자에 쓰지 않는다
 - 포커스 링: `outline-blue-500 dark:outline-blue-400`
 
 ### 3-3. 상태색
@@ -112,7 +111,7 @@ className = 'bg-foreground text-background'; // primary CTA
 | --------- | ------------------------------------------------------- | ------------------------------------------------ |
 | 긍정/매칭 | `text-emerald-600` `bg-emerald-50` `border-emerald-200` | `dark:text-emerald-300` `dark:bg-emerald-500/10` |
 | 주의/갭   | `text-amber-600` `bg-amber-50` `border-amber-200`       | `dark:text-amber-300` `dark:bg-amber-500/10`     |
-| 부정/문제 | `text-rose-500` `bg-rose-50` `border-rose-200/50`       | `dark:text-rose-400` `dark:bg-rose-500/10`       |
+| 부정/문제 | `text-rose-600` `bg-rose-50` `border-rose-200/50`       | `dark:text-rose-400` `dark:bg-rose-500/10`       |
 | 링크/외부 | `text-blue-600` `bg-blue-50/60` `border-blue-200`       | `dark:text-blue-300` `dark:bg-blue-500/10`       |
 
 다크모드 배경은 **반투명** `-500/10` 을 쓴다. 불투명 다크 배경은 카드 위에 얹었을 때 뜬다.
@@ -168,14 +167,22 @@ body        → font-pretendard  (한글 본문 전체)
 | 용도                      | 모바일         | 데스크톱         |
 | ------------------------- | -------------- | ---------------- |
 | 이름 (h1)                 | `text-3xl`     | `md:text-4xl`    |
-| 섹션 제목 (h2)            | `text-3xl`     | —                |
-| 활동 제목 (h3)            | `text-lg`      | `md:text-xl`     |
+| 섹션 제목 (h2)            | `text-2xl`     | `md:text-3xl`    |
+| 활동 제목 (h3)            | `text-body-m`  | `md:text-xl`     |
 | 항목 제목 (h4)            | `text-body-m`  | `md:text-[17px]` |
 | 본문                      | `text-[14px]`  | `md:text-body-m` |
 | 보조 본문                 | `text-sm`      | `md:text-body-m` |
 | 메타 / 캡션               | `text-xs`      | `md:text-body-s` |
 | 칩 / 태그                 | `text-caption` | `md:text-xs`     |
 | 카테고리 라벨 (uppercase) | `text-caption` | `md:text-xs`     |
+| 문제·해결 라벨            | `text-body-s`  | —                |
+
+권장안:
+
+- 섹션 제목 `text-2xl`, 활동 제목 `text-body-m`.
+- 문제·해결 라벨은 `font-semibold`에 대문자·`tracking-eyebrow` 없이 쓴다. 문제 `text-rose-600 dark:text-rose-400`, 해결 `text-blue-700 dark:text-blue-400` ([ActivityCard](../src/features/experience/ui/ActivityCard/index.tsx)).
+- 경력 성과 줄의 굵은 수치는 줄 안에서 끊기지 않는다 (`[&_strong]:whitespace-nowrap`).
+- 모바일 헤더 이름 `text-sm`(`sm:text-2xl`), 모바일 nav 링크 `max-sm:px-2` ([Header](../src/widgets/Header/index.tsx)). 임시값이다: 모바일 위계가 약하다는 평가가 남아 있어 다시 볼 것.
 
 ### 자간 / 행간 / 한글 처리
 
@@ -298,11 +305,37 @@ hover는 색 교체가 아니라 `opacity-90`. 다크모드 대응이 자동으�
 <button className='group border-border bg-muted/30 hover:bg-muted/50 flex cursor-pointer items-center gap-4 rounded-2xl border p-5 text-left transition-colors hover:border-blue-500/40'>
 ```
 
-### 입력 필드
+### NEW 배지 (권장안)
 
 ```tsx
-<textarea className='border-border bg-background focus:ring-ring w-full resize-none rounded-xl border px-4 py-3 text-sm outline-none focus:ring-1 disabled:opacity-60' />
+<span className='text-caption shrink-0 rounded-full bg-rose-600 px-1.5 py-0.5 font-semibold text-white'>
 ```
+
+최근 글 제목 옆에 붙인다 ([VelogPostCard](../src/features/velog/ui/VelogPostCard/index.tsx)).
+
+### 스킬 `+N` 링크 (권장안)
+
+[RelatedPostsInline](../src/shared/components/CrossLinkBadge/RelatedPostsInline.tsx). 이웃 배지와 같은 `rounded-md`(알약 `rounded-full` 아님), `border-blue-300 text-blue-600 font-semibold`.
+
+### 스킬 맵 도착 표시 (권장안)
+
+[SkillMap](../src/features/velog/ui/SkillMap/index.tsx) 항목은 `data-arrived:ring-2 data-arrived:ring-blue-400/60 data-arrived:ring-offset-2`(다크 `ring-blue-300/50`, `ring-offset-gray-950`)를 받는다. ActivityCard의 `target:` 링과 같은 모양이다.
+
+### 404 화면 (권장안)
+
+[NotFound](../src/widgets/NotFound/index.tsx). `flex-col items-center gap-3 py-24 text-center` 안에 제목(`text-foreground text-3xl font-semibold`), 안내(`text-muted-foreground`), Primary CTA(위 pill 레시피에 `mt-3`)를 쌓는다.
+
+### 입력 필드 (권장안)
+
+```tsx
+<textarea className='border-border bg-background w-full resize-none rounded-xl border px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:opacity-60 dark:focus-visible:outline-blue-400' />
+```
+
+`focus:ring-1`은 1px이라 WCAG 2.2 SC 2.4.13(2px·3:1)에 못 미친다. 입력 필드에 쓰지 않는다.
+
+### Turnstile 래퍼 (권장안)
+
+[AiChat](../src/widgets/AiChat/index.tsx)는 위젯을 고정 `mt-2` 래퍼로 감싼다. 위젯 iframe이 닫힌 shadow DOM 안이라 `has-[iframe]:`로 감지할 수 없다.
 
 ### 아이콘 박스
 
@@ -459,7 +492,6 @@ transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
 ### 11-10. 접근성 미해결
 
 - [ExperienceHead](../src/features/experience/ui/Head/index.tsx) note 툴팁: `TooltipTrigger`가 렌더하는 `<button>` 안에 `aria-hidden` 아이콘뿐이라 스크린리더가 "버튼"으로만 읽는다. 다른 아이콘 버튼처럼 `aria-label`을 단다
-- [JdMatch](../src/widgets/JdMatch/index.tsx)·[AiChat](../src/widgets/AiChat/index.tsx) 입력 필드: `focus:ring-1`(1px, 흰 배경 대비 약 2.8:1)이라 WCAG 2.2 SC 2.4.13(2px·3:1)에 못 미친다. 버튼·링크는 `globals.css`의 `:focus-visible` 규칙(`outline-2 outline-blue-500`)을 받는다
 - [JdMatch](../src/widgets/JdMatch/index.tsx) 섹션에 heading이 없어 페이지 아웃라인에서 빠진다. `sr-only` h2 하나면 시각 레이아웃은 그대로 둔 채 해결된다
 - [Certification](../src/widgets/Certification/index.tsx) 항목만 `span`이다(다른 섹션 항목은 `h3`). 단순 나열이라 그대로 둘지는 판단이 필요하다
 
