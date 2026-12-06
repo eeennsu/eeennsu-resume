@@ -284,11 +284,9 @@ const JdMatch: FC<Props> = ({ locale, labels }) => {
               className='border-border bg-background w-full resize-none rounded-xl border px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:opacity-60 dark:focus-visible:outline-blue-400'
             />
 
-            <div className='flex items-center justify-between gap-3'>
+            <div className='flex flex-wrap items-center justify-between gap-2'>
               {SITE_KEY ? (
-                <div className='has-[iframe]:mt-2'>
-                  <Turnstile siteKey={SITE_KEY} onToken={setToken} resetSignal={resetSignal} />
-                </div>
+                <Turnstile siteKey={SITE_KEY} onToken={setToken} resetSignal={resetSignal} />
               ) : (
                 <span />
               )}

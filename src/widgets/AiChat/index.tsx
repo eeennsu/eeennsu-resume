@@ -322,7 +322,7 @@ const AiChat: FC<Props> = ({ locale, labels }) => {
               </div>
 
               {SITE_KEY && (
-                <div className='has-[iframe]:mt-2'>
+                <div className='mt-2'>
                   <Turnstile siteKey={SITE_KEY} onToken={setToken} resetSignal={resetSignal} />
                 </div>
               )}
