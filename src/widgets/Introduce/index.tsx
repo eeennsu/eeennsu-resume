@@ -25,7 +25,7 @@ const IntroduceWidget: FC<Props> = ({ locale }) => {
   return (
     <AnimatedSection className='flex w-full max-md:flex-col max-md:gap-4'>
       <SectionTitle>{dict.sections.introduce}</SectionTitle>
-      <div className='flex grow flex-col gap-2 break-keep'>
+      <div className='flex max-w-3xl grow flex-col gap-2 break-keep'>
         {introduce.map((intro, index) =>
           index === 0 ? (
             <p

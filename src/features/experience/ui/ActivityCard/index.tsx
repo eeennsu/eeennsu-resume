@@ -60,7 +60,7 @@ const ActivityCard: FC<Props> = ({
             </span>
           </div>
           {summary && (
-            <div className='text-body-s md:text-body-m text-muted-foreground [&_strong]:text-foreground pl-10 break-keep md:pl-11 [&_strong]:font-semibold [&_strong]:whitespace-nowrap [&_strong]:tabular-nums'>
+            <div className='text-body-s md:text-body-m text-muted-foreground [&_strong]:text-foreground max-w-3xl pl-10 break-keep md:pl-11 [&_strong]:font-semibold [&_strong]:whitespace-nowrap [&_strong]:tabular-nums'>
               <Markdown>{summary}</Markdown>
             </div>
           )}
@@ -74,7 +74,7 @@ const ActivityCard: FC<Props> = ({
               {children}
             </div>
           )}
-          <ol className='flex flex-col divide-y divide-gray-100 dark:divide-gray-800'>
+          <ol className='flex max-w-3xl flex-col divide-y divide-gray-100 dark:divide-gray-800'>
             {doneList?.map((done, j) => (
               <li
                 key={`${done.subject}-${j}`}
