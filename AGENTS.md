@@ -13,6 +13,8 @@ Next.js 기반의 개인 웹 이력서 프로젝트
 
 ## Gotchas
 
+- 새 워크트리에는 `.husky/_` 가 없어서, 의존성을 설치하기 전 커밋은 pre-commit 훅 없이 오류 표시도 없이 통과한다. `bun install` 이 `prepare` 로 `.husky/_` 를 만드니 커밋하기 전에 설치한다
+
 <!--
   Facts that survive reading the code: a decision whose reason is not in the
   repo, a trap that looks like a bug, an invariant nothing checks.
