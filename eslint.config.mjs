@@ -55,8 +55,6 @@ export default [
       '.next',
       'out',
       'next-env.d.ts',
-      'skills/**',
-      'agents/**',
       '.claude/**',
     ],
   },
