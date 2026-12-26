@@ -5,7 +5,7 @@
 
 > 스캔 기준: `src/widgets`, `src/features`, `src/shared/components`, `src/app/globals.css`
 >
-> 값·사용 횟수·줄 번호는 스캔 시점의 스냅샷이다. 토큰은 `src/app/globals.css` 의 `@theme` 가 기준이고, 이 문서와 코드가 다르면 코드를 따른다.
+> 값은 스캔 시점의 스냅샷이다. 토큰은 `src/app/globals.css` 의 `@theme` 가 기준이고, 이 문서와 코드가 다르면 코드를 따른다.
 
 ---
 
@@ -14,8 +14,8 @@
 | 항목       | 선택                                                             |
 | ---------- | ---------------------------------------------------------------- |
 | CSS        | Tailwind CSS v4 (`@theme` / `@theme inline` 디렉티브, CSS-first) |
-| 컴포넌트   | shadcn/ui — `accordion`, `dialog`, `tooltip` 3개만 설치          |
-| 프리미티브 | Radix UI (accordion, dialog, separator, tooltip)                 |
+| 컴포넌트   | shadcn/ui — `accordion`, `dialog`, `popover`, `tooltip` 만 설치  |
+| 프리미티브 | Radix UI (accordion, dialog, popover, separator, tooltip)        |
 | 아이콘     | `lucide-react`                                                   |
 | 애니메이션 | `motion` (v12, `motion/react`) + `tw-animate-css`                |
 | variant    | `class-variance-authority` (cva) + `tailwind-merge` (`cn`)       |
@@ -38,6 +38,7 @@
 
 - 최대 폭: `--breakpoint-xl` (1280px). `globals.css` 에 `--breakpoint-3xl` 이 없어서 `3xl:` 클래스는 CSS 를 만들지 않는다
 - 좌우 패딩: 모바일 `px-3`, `xl` 이상에서 0 (컨테이너가 이미 여백을 가짐)
+- 읽는 본문(소개, 경력 활동의 요약과 성과 목록): `max-w-3xl`. 데스크톱에서 한 줄이 약 75자까지 길어져서 줄 길이를 제한했다
 
 **위젯은 자체 컨테이너를 만들지 않는다.** 예외는 fixed 인 [Header](../src/widgets/Header/index.tsx) — 페이지 컨테이너 밖에 있어서 같은 폭 클래스(`max-w-(--breakpoint-xl) px-3 xl:px-0`)를 그대로 반복한다.
 
@@ -65,7 +66,7 @@
 ### 브레이크포인트
 
 - 모바일 우선이 아니라 **`max-md:` 역방향 유틸을 자주 쓴다** (기존 코드 컨벤션). 새 코드도 이를 따른다.
-- 실사용: `max-md` / `md` / `xl` / `3xl`. `sm`, `lg`, `2xl`은 사실상 쓰지 않는다.
+- 실사용: `max-md` / `md` / `xl`. `sm`은 [Header](../src/widgets/Header/index.tsx)와 [JdMatch](../src/widgets/JdMatch/index.tsx) 모달에만 쓰고, `lg`, `2xl`은 쓰지 않는다.
 
 ---
 
@@ -73,29 +74,29 @@
 
 ### 3-1. 두 계층이 공존한다 (⚠️ 현재 분열 상태)
 
-**A. 시맨틱 토큰** — shadcn 기본 slate 계열 oklch. [globals.css:86-153](../src/app/globals.css#L86-L153)
+**A. 시맨틱 토큰** — shadcn 기본 slate 계열 oklch. [globals.css](../src/app/globals.css)의 `:root` / `.dark`
 
 `background` `foreground` `card` `popover` `primary` `secondary` `muted` `accent` `destructive` `border` `input` `ring` `chart-1~5`
 
 사용 예 (최신 코드 — [JdMatch](../src/widgets/JdMatch/index.tsx)):
 
 ```tsx
-className = 'border-border bg-muted/30 hover:bg-muted/50';
+className = 'border-border bg-muted/30';
 className = 'bg-foreground text-background'; // primary CTA
 ```
 
-**B. 원시 팔레트** — Tailwind 기본 색상 직접 사용. 기존 위젯 대부분.
+**B. 원시 팔레트** — Tailwind 기본 색상 직접 사용. 제목 글자와 카드 외곽선은 A로 옮겼고, 본문 글자·카드 배경·내부 구분선에 남아 있다.
 
-| 계열      | 사용 횟수 | 용도                                  |
-| --------- | --------- | ------------------------------------- |
-| `gray-*`  | ~170      | 텍스트 / 보더 / 배경 / divide         |
-| `blue-*`  | ~38       | 브랜드 액센트                         |
-| `emerald` | ~18       | 긍정 상태 (매칭됨, 성공)              |
-| `amber`   | ~15       | 주의 상태 (갭, 경고)                  |
-| `rose`    | ~13       | 부정 상태 (Problem 라벨, 낮은 적합도) |
-| `slate`   | ~6        | Tooltip 배경, Badge gray variant      |
+| 계열      | 용도                                            |
+| --------- | ----------------------------------------------- |
+| `gray-*`  | 텍스트 / 보더 / 배경 / divide                   |
+| `blue-*`  | 브랜드 액센트                                   |
+| `emerald` | 긍정 상태 (매칭됨, 성공)                        |
+| `amber`   | 주의 상태 (갭, 경고)                            |
+| `rose`    | 부정 상태 (Problem 라벨, 낮은 적합도), NEW 배지 |
+| `slate`   | Tooltip 배경, Badge gray variant                |
 
-> **규칙**: 새로 만드는 컴포넌트는 **시맨틱 토큰(A)을 우선** 쓴다. 팔레트(B)는 상태색(emerald/amber)이나 기존 컴포넌트를 수정할 때만.
+> **규칙**: 새로 만드는 컴포넌트는 **시맨틱 토큰(A)을 우선** 쓴다. 팔레트(B)는 브랜드 파랑(§3-2), 상태색(§3-3)이나 기존 컴포넌트를 수정할 때만.
 
 ### 3-2. 브랜드 액센트
 
@@ -120,24 +121,24 @@ className = 'bg-foreground text-background'; // primary CTA
 
 ### 3-4. 텍스트 위계
 
-| 역할      | 라이트          | 다크                 |
-| --------- | --------------- | -------------------- |
-| 제목      | `text-gray-900` | `dark:text-gray-100` |
-| 본문      | `text-gray-700` | `dark:text-gray-300` |
-| 보조      | `text-gray-600` | `dark:text-gray-400` |
-| 메타/캡션 | `text-gray-500` | `dark:text-gray-400` |
-| 비활성    | `text-gray-400` | `dark:text-gray-500` |
+| 역할      | 라이트                                       | 다크                               |
+| --------- | -------------------------------------------- | ---------------------------------- |
+| 제목      | `text-foreground`                            | 자동                               |
+| 본문      | `text-gray-700`                              | `dark:text-gray-300`               |
+| 보조      | `text-muted-foreground`                      | 자동                               |
+| 메타/캡션 | `text-muted-foreground` 또는 `text-gray-500` | 자동 / 원시는 `dark:text-gray-400` |
+| 비활성    | `text-gray-400`                              | `dark:text-gray-500`               |
 
 ### 3-5. 보더 / 구분선
 
 | 역할          | 클래스                                             |
 | ------------- | -------------------------------------------------- |
-| 카드 외곽선   | `border-gray-200 dark:border-gray-800`             |
+| 카드 외곽선   | `border-border`                                    |
 | 내부 구분선   | `border-gray-100 dark:border-gray-800`             |
 | 리스트 divide | `divide-gray-100 dark:divide-gray-800`             |
 | hover 강조    | `hover:border-gray-300 dark:hover:border-gray-700` |
 
-라이트는 200/100으로 구분하지만 **다크는 둘 다 800**이다. 다크에서 100↔200 차이가 보이지 않기 때문.
+`border-border`는 다크에서 자동 전환된다. 원시 구분선은 라이트가 100이든 200이든 **다크는 800**으로 맞춘다. 다크에서는 100↔200 차이가 보이지 않기 때문.
 
 ### 3-6. 카드 배경
 
@@ -158,7 +159,7 @@ body        → font-pretendard  (한글 본문 전체)
 .open-sans  → SectionTitle 등 영문 강조
 ```
 
-`.open-sans`는 [globals.css:6-8](../src/app/globals.css#L6-L8)의 커스텀 클래스. Tailwind 유틸이 아니다.
+`.open-sans`는 [globals.css](../src/app/globals.css)의 커스텀 클래스. Tailwind 유틸이 아니다.
 
 ### 스케일
 
@@ -201,12 +202,6 @@ tabular-nums          // 날짜·숫자 정렬
 
 ## 5. 스페이싱
 
-### 실사용 빈도
-
-```
-gap-3(17) gap-4(15) gap-2(15) gap-1.5(11) gap-6(6) gap-5(6) gap-8(3) gap-7(2) gap-10(2)
-```
-
 ### 권장 스케일 (⚠️ 현재 미준수 — §11 참조)
 
 | 토큰  | px  | 용도                       |
@@ -226,7 +221,7 @@ gap-3(17) gap-4(15) gap-2(15) gap-1.5(11) gap-6(6) gap-5(6) gap-8(3) gap-7(2) ga
 ### 반응형 패딩 패턴
 
 ```tsx
-p-6  md:p-8       // 카드
+p-6  md:p-8       // 카드 (권장. 현재 카드는 p-5 md:p-6, p-7 md:p-9 로 갈린다)
 px-5 md:px-7      // 아코디언 아이템
 py-5 md:py-6      // 행
 py-7 md:py-9      // 큰 행
@@ -238,21 +233,21 @@ py-7 md:py-9      // 큰 행
 
 ### Radius
 
-기준값은 `--radius: 0.625rem` (10px). [globals.css:87](../src/app/globals.css#L87)
+기준값은 `--radius: 0.625rem` (10px). [globals.css](../src/app/globals.css)의 `:root`
 
-| 클래스         | 값   | 용도                                        |
-| -------------- | ---- | ------------------------------------------- |
-| `rounded-sm`   | 6px  | Badge                                       |
-| `rounded-md`   | 8px  | 칩, 태그, 소형 링크 버튼                    |
-| `rounded-xl`   | 14px | 아코디언 아이템, textarea, 아이콘 박스      |
-| `rounded-2xl`  | 16px | 프로필 이미지, 큰 인터랙티브 카드           |
-| `rounded-full` | ∞    | pill 버튼, 진행 바, 스코어 칩 (16회 — 최다) |
+| 클래스         | 값   | 용도                                         |
+| -------------- | ---- | -------------------------------------------- |
+| `rounded-sm`   | 6px  | Badge                                        |
+| `rounded-md`   | 8px  | 칩, 태그, 소형 링크 버튼                     |
+| `rounded-xl`   | 14px | 카드, 아코디언 아이템, textarea, 아이콘 박스 |
+| `rounded-2xl`  | 16px | 프로필 이미지                                |
+| `rounded-full` | ∞    | pill 버튼, 진행 바, 스코어 칩                |
 
-`rounded-lg`는 3회만 등장(그중 1회는 shadcn `dialog.tsx` 원본). 새로 쓰지 않는다.
+`rounded-lg`는 기존 사용처(언어·테마 토글, BehindTheScenes, JdMatch 결과)가 있지만 새로 쓰지 않는다.
 
 ### 그림자
 
-거의 쓰지 않는다 (`shadow-md` 2, `shadow-sm` 1, `shadow-lg` 1).
+거의 쓰지 않는다.
 
 **깊이는 그림자가 아니라 보더 + 배경 대비로 표현한다.** 예외: 프로필 이미지(`shadow-sm ring-1`), 플로팅 요소.
 
@@ -265,13 +260,13 @@ py-7 md:py-9      // 큰 행
 ### 칩 / 태그 (읽기 전용)
 
 ```tsx
-<span className='rounded-md bg-gray-100 px-2 py-0.5 text-[11.5px] font-medium text-gray-600 md:text-xs dark:bg-gray-800 dark:text-gray-300'>
+<span className='text-caption rounded-md bg-gray-100 px-2 py-0.5 font-medium text-gray-600 md:text-xs dark:bg-gray-800 dark:text-gray-300'>
 ```
 
 ### 아웃라인 칩 (스킬 항목)
 
 ```tsx
-<li className='rounded-md border border-gray-200 bg-white px-2.5 py-1 text-[13px] font-medium text-gray-800 md:text-sm dark:border-gray-800 dark:bg-gray-900/60 dark:text-gray-200'>
+<span className='text-body-s border-border text-muted-foreground rounded-md border bg-white px-2.5 py-1 font-medium md:text-sm dark:bg-gray-900/60'>
 ```
 
 ### 외부 링크 버튼
@@ -281,7 +276,7 @@ py-7 md:py-9      // 큰 행
   target='_blank'
   rel='noopener noreferrer'
   aria-label={`${name} GitHub (${dict.externalLink.newTab})`}
-  className='inline-flex items-center gap-1.5 rounded-md border border-gray-200 bg-white px-2.5 py-1 text-[12px] font-medium text-gray-700 transition-colors hover:border-gray-300 hover:text-gray-900 md:text-[13px] dark:border-gray-700 dark:bg-gray-900/70 dark:text-gray-300 dark:hover:border-gray-600 dark:hover:text-gray-100'
+  className='border-border text-muted-foreground md:text-body-s inline-flex items-center gap-1.5 rounded-md border bg-white px-2.5 py-1 text-xs font-medium transition-colors hover:bg-gray-100 dark:bg-gray-900/60 dark:hover:bg-gray-800'
 >
   <Github className='size-3.5' aria-hidden='true' />
   GitHub
@@ -302,8 +297,10 @@ hover는 색 교체가 아니라 `opacity-90`. 다크모드 대응이 자동으�
 ### 인터랙티브 카드 (클릭 가능)
 
 ```tsx
-<button className='group border-border bg-muted/30 hover:bg-muted/50 flex cursor-pointer items-center gap-4 rounded-2xl border p-5 text-left transition-colors hover:border-blue-500/40'>
+<Link className='border-border flex h-full flex-col gap-2 rounded-xl border bg-white p-4 transition-colors hover:border-blue-500/40 hover:bg-gray-50/70 md:p-5 dark:bg-gray-950/40 dark:hover:border-blue-400/40 dark:hover:bg-gray-900/60'>
 ```
+
+[VelogPostMiniCard](../src/features/velog/ui/VelogPostMiniCard/index.tsx)에서 뽑았다. 원본에는 모서리에 맞춘 `focus-visible:ring-2` 포커스 링도 있다.
 
 ### NEW 배지 (권장안)
 
@@ -344,7 +341,7 @@ hover는 색 교체가 아니라 `opacity-90`. 다크모드 대응이 자동으�
 ### 아이콘 박스
 
 ```tsx
-<span className='border-border bg-background flex size-11 shrink-0 items-center justify-center rounded-xl border'>
+<span className='border-border bg-muted flex size-11 shrink-0 items-center justify-center rounded-xl border'>
 ```
 
 ### 아이콘 크기
@@ -374,7 +371,7 @@ hover는 색 교체가 아니라 `opacity-90`. 다크모드 대응이 자동으�
 
 ### 섹션 진입
 
-모든 위젯은 [AnimatedSection](../src/shared/components/AnimatedSection/index.tsx)으로 감싼다.
+홈 본문의 섹션 위젯은 모두 [AnimatedSection](../src/shared/components/AnimatedSection/index.tsx)으로 감싼다.
 
 ```tsx
 initial={{ opacity: 0, y: 16 }}
@@ -406,17 +403,17 @@ transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
 
 ### 트랜지션 유틸
 
-`transition-colors`가 표준(18회). `transition-all`은 예외적으로만.
+`transition-colors`가 표준. `transition-all`은 예외적으로만.
 
 ### 전역 reduced-motion
 
-[globals.css:175-188](../src/app/globals.css#L175-L188)에서 모든 애니메이션/트랜지션/스크롤을 무력화한다. 이미 처리되어 있으므로 CSS 애니메이션마다 개별 가드를 넣을 필요 없다.
+[globals.css](../src/app/globals.css)의 `prefers-reduced-motion` 블록에서 모든 애니메이션/트랜지션/스크롤을 무력화한다. 이미 처리되어 있으므로 CSS 애니메이션마다 개별 가드를 넣을 필요 없다.
 
 ---
 
 ## 9. 다크모드
 
-- `.dark` 클래스 기반. `ThemeProvider` + `localStorage`(`THEME_STORAGE_KEY`) + `layout.tsx`의 인라인 `themeInitScript`로 FOUC 방지.
+- `.dark` 클래스 기반. `ThemeProvider` + `localStorage`(`THEME_STORAGE_KEY`) + `layout.tsx`의 인라인 `THEME_INIT_SCRIPT`로 FOUC 방지.
 - `light` / `dark` / `system` 3상태.
 - `<html>`에 `suppressHydrationWarning` 필수.
 - `viewport.themeColor`도 라이트/다크 각각 지정됨 (`#ffffff` / `#0a0e1a`).
@@ -434,15 +431,15 @@ transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
 
 이미 지켜지고 있는 것들 — 새 코드도 유지한다.
 
-| 항목           | 구현                                                                         |
-| -------------- | ---------------------------------------------------------------------------- |
-| 포커스 링      | [globals.css:167-172](../src/app/globals.css#L167-L172) 전역 `focus-visible` |
-| reduced-motion | 전역 CSS + `useReducedMotion()` 훅                                           |
-| 외부 링크      | `aria-label` + `sr-only` 새 탭 안내                                          |
-| 장식 아이콘    | `aria-hidden='true'`                                                         |
-| 시맨틱 태그    | `main` / `section` / `figure` / `h1~h4` / `ul` / `ol` 계층 준수              |
-| 이미지         | `alt`은 i18n dict 경유, 히어로는 `priority` + `sizes`                        |
-| 스크롤         | `scroll-smooth` (reduced-motion 시 `auto`)                                   |
+| 항목           | 구현                                                            |
+| -------------- | --------------------------------------------------------------- |
+| 포커스 링      | [globals.css](../src/app/globals.css) 전역 `focus-visible`      |
+| reduced-motion | 전역 CSS + `useReducedMotion()` 훅                              |
+| 외부 링크      | `aria-label` + `sr-only` 새 탭 안내                             |
+| 장식 아이콘    | `aria-hidden='true'`                                            |
+| 시맨틱 태그    | `main` / `section` / `figure` / `h1~h4` / `ul` / `ol` 계층 준수 |
+| 이미지         | `alt`은 i18n dict 경유, 히어로는 `priority` + `sizes`           |
+| 스크롤         | `scroll-smooth` (reduced-motion 시 `auto`)                      |
 
 포커스 링은 전역에서 처리되므로 **컴포넌트마다 `focus:outline-none`을 붙이지 않는다.**
 
@@ -450,38 +447,38 @@ transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
 
 ## 11. 알려진 불일치 (개선 후보)
 
-현재 코드 상태를 있는 그대로 기록. **이 문서는 코드를 바꾸지 않았다.**
+현재 코드 상태를 있는 그대로 기록한다.
 
 ### 11-2. 시맨틱 토큰 vs 원시 팔레트 분열
 
-- 신규 코드([JdMatch](../src/widgets/JdMatch/index.tsx)): `border-border`, `bg-muted`, `bg-foreground` — 시맨틱
-- 기존 코드(Profile, Skill, Portfolio, Experience): `border-gray-200`, `bg-white` — 원시 팔레트
+- 옮긴 것: 제목 글자 `text-foreground`, 보조 글자 `text-muted-foreground`, 카드 외곽선 `border-border` — 시맨틱
+- 남은 것(Profile, Skill, Portfolio, Experience): 카드 배경 `bg-white dark:bg-gray-950/40`, 본문 글자 `text-gray-700`, 내부 구분선 `divide-gray-100` — 원시 팔레트
 
 같은 화면 안에서 두 방식이 섞여 있다. 통일하려면 원시 팔레트 → 시맨틱 방향이 맞다 (다크모드 클래스가 절반으로 줄어듦).
 
 ### 11-3. 스페이싱 스케일 미정
 
-`gap-` 값이 0.5 / 1 / 1.5 / 2 / 2.5 / 3 / 4 / 5 / 6 / 7 / 8 / 10 전부 등장. 그중 §5 권장 스케일에 없는 중간값: `gap-2.5`(6회), `gap-7`(2회), `gap-9`(1회). 축별 유틸에도 `gap-y-3.5` 같은 값이 섞여 있다.
+§5 권장 스케일에 없는 중간값이 남아 있다: `gap-2.5`, `gap-7`, `gap-9`. 축별 유틸에도 `gap-y-3.5` 같은 값이 섞여 있다.
 
 ### 11-4. 토큰 밖 폰트 사이즈 임의값
 
-`text-caption` / `text-body-s` / `text-body-m` 에 없는 `text-[Npx]` 가 10종 남아 있다. `9.5px` `10px` `10.5px` `12.5px` `13.5px` `14px` `14.5px` `17px` `22px` `26px`.
+`text-caption` / `text-body-s` / `text-body-m` 에 없는 `text-[Npx]` 가 남아 있다. `10px` `12.5px` `13.5px` `14px` `14.5px` `17px` `22px` `26px`.
 
-`9.5px`↔`10px`↔`10.5px`, `13.5px`↔`14px`↔`14.5px`는 시각적으로 구분되지 않는다. 자주 쓰는 크기는 `@theme`에 스텝으로 등록하면 임의값 없이 쓸 수 있다.
+`13.5px`↔`14px`↔`14.5px`는 시각적으로 구분되지 않는다. 자주 쓰는 크기는 `@theme`에 스텝으로 등록하면 임의값 없이 쓸 수 있다.
 
 ### 11-5. Radius 사용처 기준 부재
 
-`rounded-full`(16) `rounded-md`(8) `rounded-xl`(5) `rounded-2xl`(4) `rounded-lg`(2). §6 표는 현재 관찰된 용법을 사후 정리한 것이지 강제된 규칙이 아니다. `rounded-lg` 2회는 다른 값으로 흡수 가능.
+§6 표는 현재 관찰된 용법을 사후 정리한 것이지 강제된 규칙이 아니다. `rounded-lg` 사용처는 다른 값으로 흡수 가능.
 
 ### 11-6. 브랜드 아이덴티티 약함
 
-시맨틱 토큰이 shadcn 기본 slate 그대로다. 액센트는 Tailwind 기본 `blue-500` 하나. 이력서 포트폴리오인데 색으로 기억되는 지점이 없다.
+시맨틱 토큰이 shadcn 기본 slate 그대로다. 액센트는 Tailwind 기본 `blue` 하나. 이력서 포트폴리오인데 색으로 기억되는 지점이 없다.
 
 ### 11-7. Badge 컴포넌트 전체가 죽어 있음
 
 [Badge](../src/shared/components/Badge/index.tsx)를 import하는 파일이 **0개**다. variant 7종 × size 3종 + compound variant까지 다 구현돼 있지만 렌더되는 곳이 없다.
 
-대신 칩/태그가 [SkillCard](../src/features/skill/ui/Card/index.tsx), [PortfolioCard](../src/features/portfolio/ui/Card/index.tsx), [JdMatch](../src/widgets/JdMatch/index.tsx) 세 곳에서 각각 **다른 인라인 클래스**로 중복 작성돼 있다 (`rounded-md` vs `rounded-full`, `text-[11.5px]` vs `text-xs` vs `text-[13px]`).
+대신 칩/태그가 [SkillBadge](../src/features/skill/ui/SkillBadge/index.tsx), [PortfolioCard](../src/features/portfolio/ui/Card/index.tsx), [JdMatch](../src/widgets/JdMatch/index.tsx), [TagChip](../src/shared/components/TagChip/index.tsx) 네 곳에서 각각 **다른 클래스**로 작성돼 있다 (`rounded-md` vs `rounded-full`, `text-caption` vs `text-xs` vs `text-body-s`).
 
 선택지: (a) 인라인 칩들을 Badge로 흡수, (b) Badge 삭제하고 §7 레시피만 유지.
 
@@ -495,7 +492,6 @@ transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
 
 ### 11-10. 접근성 미해결
 
-- [JdMatch](../src/widgets/JdMatch/index.tsx) 섹션에 heading이 없어 페이지 아웃라인에서 빠진다. `sr-only` h2 하나면 시각 레이아웃은 그대로 둔 채 해결된다
 - [Certification](../src/widgets/Certification/index.tsx) 항목만 `span`이다(다른 섹션 항목은 `h3`). 단순 나열이라 그대로 둘지는 판단이 필요하다
 
 ---
@@ -503,7 +499,7 @@ transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
 ## 12. 새 UI 만들 때 순서
 
 1. **§7 레시피**에 비슷한 패턴이 있는지 먼저 본다
-2. 색은 **시맨틱 토큰(§3-1 A)** 우선, 상태색만 팔레트
+2. 색은 **시맨틱 토큰(§3-1 A)** 우선, 브랜드 파랑과 상태색만 팔레트
 3. 간격은 **§5 권장 스케일**에서 고른다
 4. 한글 텍스트에 `break-keep`
 5. 모션은 `AnimatedSection`으로 감싸거나 `useReducedMotion()` 가드

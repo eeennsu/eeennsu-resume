@@ -20,6 +20,7 @@ Next.js 기반의 개인 웹 이력서 프로젝트
   Empty is the correct state for a new repo. Do not fill this in by guessing;
   a wrong gotcha is worse than a missing one. Add entries as you hit them.
 
-  Layer boundaries, slice isolation and public-API access are enforced by
-  eslint (`npm run lint`), so they are deliberately not restated here.
+  Layer direction is checked by eslint (`bun run lint`,
+  `boundaries/dependencies`, reported as a warning), so it is deliberately not
+  restated here. Same-layer imports and deep imports are not checked.
 -->
