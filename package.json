@@ -10,7 +10,6 @@
     "build": "bun run fetch:velog && bun run lint && bun run prettier && next build",
     "db:studio": "drizzle-kit studio",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "tsx ./src/db/configs/migrate.ts",
     "db:push": "drizzle-kit push",
     "db:pull": "drizzle-kit pull",
     "start": "next start",

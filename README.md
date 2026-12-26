@@ -90,10 +90,11 @@ bun run lint
 bun run prettier
 
 # 데이터베이스 관련
-bun run db:generate   # 마이그레이션 파일 생성
-bun run db:migrate    # 마이그레이션 실행
+bun run db:generate   # 마이그레이션 SQL 생성
 bun run db:studio     # Drizzle Studio 실행
 ```
+
+운영 DB의 스키마를 변경할 때는 `db:generate`로 생성한 SQL을 PR에서 리뷰한 뒤 Neon 콘솔에서 직접 적용합니다.
 
 ---
 

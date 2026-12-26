@@ -8,7 +8,7 @@ Next.js 기반의 개인 웹 이력서 프로젝트
 
 ## Safety Boundaries
 
-- prod DB 마이그레이션: `bun run db:push` / `bun run db:migrate` 는 로컬 DB에서만. 프로덕션 Neon 인스턴스에 대한 직접 실행 금지. 승인 경로: 스키마 변경은 PR 리뷰 후 `db:generate` 로 생성한 마이그레이션 파일을 별도 배포 파이프라인으로 적용
+- prod DB 마이그레이션: `bun run db:push` 는 로컬 DB에서만. 프로덕션 Neon 인스턴스에 대한 직접 실행 금지. 승인 경로: 스키마 변경은 PR 리뷰 후 `db:generate` 로 생성한 SQL을 사용자가 Neon 콘솔에서 직접 적용한다. 에이전트는 어떤 방법으로도 운영 DB에 적용하지 않는다
 - 비밀키 커밋 금지: `GEMINI_API_KEY`, `GITHUB_TOKEN`, `DATABASE_URL` 등 `.env*` 값이나 하드코딩된 키는 커밋 대상에서 제외. 승인 경로: `.env.example` 갱신 → Vercel/Neon 대시보드에서 로테이션
 
 ## Gotchas
